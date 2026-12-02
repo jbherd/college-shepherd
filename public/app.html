@@ -267,6 +267,10 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 .rs-src{font-size:.95rem;color:var(--tmu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .rs-desc{font-size:.73rem;color:var(--tm);line-height:1.4}
 
+/* TIER LEGEND */
+.tierleg{display:flex;gap:16px;justify-content:center;margin-bottom:1.1rem;flex-wrap:wrap}
+.tli{display:flex;align-items:center;gap:6px;font-size:.95rem;color:var(--tm)}
+.tldot{width:9px;height:9px;border-radius:50%}
 
 /* COLLEGE CARDS */
 .cgrid{display:flex;flex-direction:column;gap:11px}
@@ -372,12 +376,6 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
   .branchbanner,.qrzone,.inputzone,.toast,.em-overlay,#keyscreen,
   #nextsteps .nsfooter, .btngh, #emailmodal { display:none!important }
 
-  /* Never print the personal summary (names family income/first-gen status/
-     etc.) or the per-school "based on income bracket $X" disclaimer -- a
-     saved PDF is something a student might hand to a counselor or post
-     publicly, and neither of those needs their family's finances on it. */
-  .ressumm,.netprice-disclaimer { display:none!important }
-
   body{background:white!important;color:#0b1929!important;font-size:11pt;font-family:'Inter',sans-serif}
   #app{display:block!important}
   #results{display:block!important}
@@ -386,7 +384,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 
   /* Print header */
   #results::before {
-    content: 'CollegeShepherd — My Personalized College List';
+    content: 'College Shepherd — My Personalized College List';
     display:block;
     font-size:9pt;
     color:#6b849e;
@@ -544,6 +542,9 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
   .nsfooter{flex-wrap:wrap;gap:6px}
   .btngh{font-size:.95rem;padding:7px 11px}
 
+  /* Essay section */
+  .essay-card{padding:1rem 1.1rem}
+  .essay-topic{padding:.85rem 1rem}
 }
 
 @media(max-width:600px){.pw-cards{grid-template-columns:1fr}}
@@ -567,6 +568,23 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 .fit-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
 .fit-score-num{font-size:.92rem;font-weight:700;color:var(--navy)}
 
+/* ── ESSAY SECTION ───────────────────────────────────────── */
+.essay-section{margin-top:1.75rem}
+.essay-hdr{text-align:center;padding:1.25rem 1rem .9rem}
+.essay-ey{font-size:.95rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.essay-hdr h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--navy);margin-bottom:6px}
+.essay-hdr p{font-size:.83rem;color:var(--tmu);max-width:500px;margin:0 auto;line-height:1.65}
+.essay-card{background:var(--white);border-radius:var(--r3);border:1px solid rgba(0,0,0,.12);border-top:3px solid var(--gold);padding:1.5rem 1.75rem;margin-bottom:1rem;box-shadow:var(--sh1)}
+.essay-loading{text-align:center;padding:2rem;color:var(--tmu);font-size:.92rem}
+.essay-topic{background:var(--goldwash);border-radius:var(--r2);border:1px solid rgba(0,0,0,.12);border-left:4px solid var(--gold);padding:1rem 1.25rem;margin-bottom:.75rem;cursor:pointer;transition:all .2s}
+.essay-topic:hover{background:var(--goldpale);transform:translateX(3px)}
+.essay-topic-num{font-size:.95rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.essay-topic-title{font-size:.95rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+.essay-topic-why{font-size:.92rem;color:var(--tm);line-height:1.55}
+.essay-regen{background:transparent;border:1.5px solid var(--bdr);color:var(--tmu);font-family:inherit;font-size:.92rem;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.essay-regen:hover{border-color:var(--gold);color:var(--navy)}
+
+
 /* ── NET PRICE ESTIMATOR ─────────────────────────────────── */
 .netprice-wrap{margin:.8rem 0 1rem;background:var(--goldwash);border-radius:var(--r2);border:1px solid rgba(0,0,0,.12);padding:.85rem 1rem}
 .netprice-label{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tmu);margin-bottom:4px}
@@ -582,7 +600,6 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 .np-item strong{color:var(--navy)}
 .np-total{background:rgba(26,127,212,.08);color:var(--navy);font-weight:600}
 .netprice-disclaimer{font-size:.95rem;color:var(--tmu);margin-top:6px;font-style:italic}
-.netprice-mythbuster{font-size:.92rem;color:#1a5c2a;background:#eafbee;border:1px solid #bfe6c8;border-radius:7px;padding:.5rem .7rem;margin-top:.5rem;line-height:1.4}
 
 
 /* ── WUE BADGE ───────────────────────────────────────────── */
@@ -759,7 +776,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 <!-- BEFORE YOU BEGIN -->
 <section id="beforebegin" style="display:none">
   <div class="bb-inner">
-    <div class="bb-eyebrow">CollegeShepherd</div>
+    <div class="bb-eyebrow">College Shepherd</div>
     <h1 class="bb-h1">Before we begin,<br><em>start with you</em></h1>
     <p class="bb-sub">Before asking what a college offers, ask who you are. Our questions work best when you answer them honestly — not how you think you should answer.</p>
 
@@ -788,7 +805,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 
     <div class="bb-honest">
       <strong>Answer as truthfully as you can.</strong> There are no right or wrong answers here — the goal is self-understanding, not self-judgment. The more honest you are, the better your list will be.<br><br>
-      You can <strong>change any answer</strong> at any point during the assessment, and you can <strong>regenerate your list up to 9 times</strong> any time during your full year of access, with different answers to explore different lists.
+      You can <strong>change any answer</strong> at any point during the assessment, and you can <strong>retake it up to 7 times today</strong> with different answers to explore different lists.
     </div>
 
     <button class="bb-btn" onclick="startQuestionnaire()">I'm ready — let's begin →</button>
@@ -806,7 +823,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
       <div class="pw-eyebrow">AI-Powered College Guidance</div>
       <h1>Find Where<br>You <em>Belong</em></h1>
       <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:rgba(90,181,245,.75);font-style:italic;margin-bottom:1.75rem;letter-spacing:.04em;font-weight:400">Your personal guide to the right college</p>
-      <p>Answer 15 minutes of smart questions and receive a personalized top-10 college list — with real rankings, estimated net costs, and fit scores. Every student deserves a great guide.</p>
+      <p>Answer 15 minutes of smart questions and receive a personalized top-10 college list — with real rankings, estimated net costs, fit scores, and essay ideas. Every student deserves a great guide.</p>
     </div>
     </div>
 
@@ -816,21 +833,19 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
         <div class="pbadge">Introductory Offer</div>
         <div class="pname">Complete Report</div>
         <div class="pprice"><sup>$</sup>29<sub> one-time</sub></div>
-        <div class="pdesc">Everything you need to find the right college — one payment, full access for a full year.</div>
+        <div class="pdesc">Everything you need to find the right college — one payment, yours forever.</div>
         <ul class="pfeats">
           <li>Personalized top-10 college list</li>
           <li>Net cost estimates after financial aid</li>
           <li>Fit scores across 5 dimensions</li>
+          <li>5 personalized essay angle ideas</li>
+          <li>CollegeShepherd Recommends — AI pick</li>
           <li>Regret Risk Score per school</li>
           <li>Student Archetype Profile</li>
-          <li>Up to 9 regenerations — use anytime over your year of access</li>
-          <li>Full access for a year — come back anytime</li>
+          <li>Up to 7 regenerations</li>
           <li>Priority support</li>
         </ul>
         <button class="pbtn pbtn-p">Get My College List →</button>
-        <div style="text-align:center;margin-top:.85rem">
-          <a href="#" onclick="event.stopPropagation();askParentToPay();return false" style="font-size:.86rem;color:rgba(232,201,106,.85);text-decoration:none;font-weight:600">💌 Can't pay yourself? Ask your parents →</a>
-        </div>
       </div>
     </div>
     <div class="pw-trust"><p>🔒 <strong>Secure payment via Stripe.</strong> No subscription. No auto-renewals.<br>By purchasing you agree to our <a href="/terms.html" style="color:rgba(255,255,255,.4);text-decoration:none">Terms of Service</a> and <a href="/privacy.html" style="color:rgba(255,255,255,.4);text-decoration:none">Privacy Policy</a>.<br>Questions? <a href="mailto:hello@collegeshepherd.com" style="color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.7)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">hello@collegeshepherd.com</a></p></div>
@@ -864,7 +879,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
       <span class="hpill">Skip &amp; return anytime</span>
       <span class="hpill">Major branching</span>
       <span class="hpill">Rankings included</span>
-      <span class="hpill">Regret Risk Score</span>
+      <span class="hpill">Decision scorecard</span>
     </div>
   </div>
 
@@ -877,7 +892,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
     <div class="progcard" id="progcard">
       <div class="progtop">
         <span class="progsec" id="progsec">Getting Started</span>
-        <span class="progct" id="progct">1 of ~50</span>
+        <span class="progct" id="progct">1 of ~46</span>
       </div>
       <div class="progbar"><div class="progfill" id="progfill" style="width:2%"></div></div>
       <div class="prog-bottom">
@@ -937,6 +952,7 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
     <!-- Results injected here -->
     <div id="results"></div>
     <div id="nextsteps"></div>
+    <div id="essaysection"></div>
 
   </div>
 </div>
@@ -1007,34 +1023,18 @@ header{background:var(--navy);height:66px;display:flex;align-items:center;justif
 </div>
 
 <!-- Edit modal -->
-<div class="em-overlay" id="emOverlay" onclick="if(event.target===this)closeEdit()">
+<div class="em-overlay" id="emOverlay" onclick="if(event.target===this)closeEditModal()">
   <div class="em-box" id="emBox"></div>
 </div>
 
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<!-- Personal access-link banner -- shown once right after a verified
-     purchase, and reachable anytime afterward via the "Email Me My Access
-     Link" button on the results page. See showAccessLinkBanner() /
-     emailMyAccessLink() / copyAccessLink(). -->
-<div id="accesslinkBanner" style="display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:650;max-width:92vw;width:460px;background:var(--navy);color:#fff;border:1px solid rgba(232,201,106,.35);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:.9rem">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-    <div style="font-weight:600;color:#e8c96a">🔑 Save your way back in</div>
-    <button onclick="dismissAccessLinkBanner()" aria-label="Dismiss" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:1.1rem;line-height:1;cursor:pointer;padding:0">×</button>
-  </div>
-  <div style="margin:6px 0 10px;color:rgba(255,255,255,.75);line-height:1.4">Your purchase is good for a full year on any device. We just tried to open your email app with this link already written -- hit Send there to keep a copy. Didn't see it pop up? Use the buttons below instead.</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button onclick="emailMyAccessLink()" style="flex:1;min-width:140px;padding:8px 10px;background:#e8c96a;color:#0b1929;border:none;border-radius:8px;font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer">Email Me This Link</button>
-    <button onclick="copyAccessLink()" style="padding:8px 10px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer">Copy Link</button>
-  </div>
-</div>
-
 <!-- Loading -->
 <div id="loadscr">
   <div class="spinner"></div>
   <div class="loadlbl" id="loadlbl">Your college list is being crafted...</div>
-  <div class="loadsub">CollegeShepherd ✦ Find Where You Belong</div>
+  <div class="loadsub">College Shepherd ✦ Find Where You Belong</div>
 </div>
 
 <script>
@@ -1050,153 +1050,6 @@ const STRIPE = {
   family:  'https://buy.stripe.com/fZu6oGeJYgiBaQOdhHgYU05', // $49 Family Pack
   monthly: ''  // alias
 };
-
-// Must match MAX_GENERATIONS in lib/purchaseAuth.js -- the real, server-
-// enforced lifetime cap (1 initial list + this many minus 1 regenerations),
-// usable any time across the full year of access. NOT a daily allowance --
-// every "X today"/"daily limit" bit of UI copy that used to exist here was
-// simply wrong (see the 2026-10-05 doc entry) and has been rewritten to
-// reference this constant instead of a hardcoded number, so the two can
-// never drift apart again like they just did.
-//
-// As of 2026-10-15 this is PER NAMED PROFILE, not per purchase -- a parent
-// and kids sharing one purchase (or one person testing under more than one
-// name) each get their own full allowance instead of draining one shared
-// pool of 10 between everyone on the device (see api/generate.js). Up to
-// MAX_PROFILES_PER_PURCHASE (lib/purchaseAuth.js) profiles can do this on
-// one purchase.
-const CLIENT_MAX_GENERATIONS = 10;
-
-// How long the legacy, unverified cs_paid flag alone (no purchase token)
-// is allowed to bypass the paywall -- this matters only for paths that
-// never produce a real token (the dev-bypass button, beta codes, or the
-// old ?paid=true redirect with no payment verification behind it at all).
-// It used to be hardcoded to 24 hours, which is what actually broke the
-// "Welcome back" flow for real customers (see the 2026-10-03 doc entry) --
-// raised to 90 days so it's never again mistaken for the real purchase
-// window. NOTE: this is NOT the customer's actual access window -- a real
-// purchase is governed by the signed purchase token's own 365-day TTL
-// (TOKEN_TTL_DAYS in lib/purchaseAuth.js, checked server-side on every
-// /api/generate call), which this flag has no effect on either way.
-const LEGACY_PAID_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
-
-// Signed purchase token from /api/verify-payment — proves a real Stripe
-// payment and tracks the generation count server-side. Kept separate from
-// the legacy cs_paid flag so the two unlock paths can't clobber each other.
-function getPurchaseToken() {
-  try { return localStorage.getItem('cs_purchase_token') || ''; } catch(e) { return ''; }
-}
-function setPurchaseToken(token) {
-  try { if (token) localStorage.setItem('cs_purchase_token', token); } catch(e) {}
-}
-
-// Personal dev-access token (see the ?token=xxx handler below) -- when
-// present, /api/generate skips the purchase/anonymous generation cap
-// entirely for this browser. Never set for a real customer; only ever
-// stored after a valid ?token= link has been used once.
-function getDevToken() {
-  try { return localStorage.getItem('cs_dev_token') || ''; } catch(e) { return ''; }
-}
-
-// As of 2026-10-15, generations are capped PER NAMED PROFILE, not shared
-// across every profile on one purchase (see MAX_GENERATIONS in
-// lib/purchaseAuth.js and the per-profile cap in api/generate.js) -- a
-// real customer's family all sharing one pool of 10 total was exhausting
-// it after only a couple of real uses. So "how many are left" can no
-// longer be decoded from the one global purchase token; it's stored per
-// profile instead (see profileDataKey() below) and set from the server's
-// authoritative `remaining` after each /api/generate call. Returns null
-// (hide the counter) if this profile has never successfully generated
-// yet on this device, so there's nothing real to show.
-function getProfileGenerationsRemaining(profileId) {
-  if (!profileId) return null;
-  const data = getProfileData(profileId);
-  if (!data || typeof data.genRemaining !== 'number') return null;
-  return data.genRemaining;
-}
-
-// ─────────────────────────────────────────────
-// Personal access link -- a ?rt=<purchase token> URL a customer can save
-// (email it to themselves, bookmark it, text it to a parent's phone) to get
-// straight back into their own account from ANY device/browser. Plain
-// localStorage can't do that -- it never leaves the browser it was set in.
-// The link carries the same signed, server-verified token already used by
-// /api/generate, so it's no less secure than the token already sitting in
-// localStorage today -- just portable. See the ?rt= handler at the top of
-// the DOMContentLoaded listener below for the receiving side.
-// ─────────────────────────────────────────────
-function getResumeLink() {
-  const token = getPurchaseToken();
-  if (!token) return null;
-  return location.origin + location.pathname + '?rt=' + encodeURIComponent(token);
-}
-
-function showAccessLinkBanner() {
-  const link = getResumeLink();
-  if (!link) return;
-  const banner = document.getElementById('accesslinkBanner');
-  if (banner) banner.style.display = 'block';
-}
-
-function dismissAccessLinkBanner() {
-  const banner = document.getElementById('accesslinkBanner');
-  if (banner) banner.style.display = 'none';
-}
-
-// Builds the mailto: href for the "email me my access link" message, shared
-// by the manual button (emailMyAccessLink) and the automatic post-purchase
-// trigger (autoOfferAccessLink). Returns null when there's no real purchase
-// token yet (link isn't available).
-function buildAccessLinkMailtoHref() {
-  const link = getResumeLink();
-  if (!link) return null;
-  let to = '';
-  try { to = localStorage.getItem('cs_email') || ''; } catch(e) {}
-  const subject = encodeURIComponent('Your CollegeShepherd access link');
-  const body = encodeURIComponent(
-    "Here's your personal link back into CollegeShepherd -- save this email or bookmark the link so you can always get back to your saved college list, on any device:\n\n" +
-    link +
-    "\n\nThis link is good for a full year from your purchase, and it's just for you -- anyone who has it can see and regenerate your list, so please don't share it or post it anywhere public. " +
-    "If you want to share your actual college list with someone, use the \"Share Your List\" button inside the app instead -- that one makes a safe, public summary link.\n\n-- CollegeShepherd"
-  );
-  return `mailto:${to}?subject=${subject}&body=${body}`;
-}
-
-function emailMyAccessLink() {
-  const href = buildAccessLinkMailtoHref();
-  if (!href) { showToast('Your access link is only available after a verified purchase.'); return; }
-  dismissAccessLinkBanner();
-  window.location.href = href;
-}
-
-// Called automatically right after a verified purchase -- tries to open the
-// student's mail app with the access-link email already drafted, so most
-// people never have to click anything to get it. This can silently do
-// nothing if the device has no default mail client configured, which is why
-// the banner stays open (see showAccessLinkBanner) as a visible fallback with
-// its own Email/Copy buttons -- we can't detect whether the mail app actually
-// opened, only that we asked it to.
-function autoOfferAccessLink() {
-  const href = buildAccessLinkMailtoHref();
-  if (!href) return;
-  try { window.location.href = href; } catch(e) {}
-}
-
-function copyAccessLink() {
-  const link = getResumeLink();
-  if (!link) { showToast('Your access link is only available after a verified purchase.'); return; }
-  const done = () => { showToast('<strong>Copied!</strong> This is your personal link -- keep it private.'); dismissAccessLinkBanner(); };
-  navigator.clipboard.writeText(link).then(done).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = link;
-    ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    done();
-  });
-}
 
 function startApp(plan) {
   // Check age verification checkbox
@@ -1293,7 +1146,7 @@ function launchApp() {
   }
   paywall.style.display = 'none';
   const bbScreen = document.getElementById('beforebegin');
-  if (bbScreen && !hasSavedProfile()) {
+  if (bbScreen) {
     bbScreen.style.display = 'flex';
     window.scrollTo({top:0,behavior:'smooth'});
     return;
@@ -1305,8 +1158,11 @@ function launchApp() {
   setTimeout(init, delay);
 }
 
-// Stripe success redirect (?session_id=...) is verified server-side inside
-// the DOMContentLoaded listener below, alongside the legacy ?paid=true path.
+// Check Stripe success redirect (?session_id=...)
+(function(){
+  const p = new URLSearchParams(window.location.search);
+  // Phase 2: if (p.get('session_id')) verify then launchApp()
+})();
 
 // ─────────────────────────────────────────────
 // API calls go through /api/generate when deployed on Vercel
@@ -1376,7 +1232,7 @@ const DEV_PROFILES = {
     distance: 'Within a few hours of home',
     weather: 'Four seasons — I love fall football weather',
     sports_fan: 'Big-time — I want D1 football and basketball',
-    conference_pref: 'Big Ten — Michigan, Ohio State, Penn State, USC, Oregon, Wisconsin',
+    conference_pref: 'Big Ten — Michigan, Ohio State, Penn State, Wisconsin, Michigan State',
     play_sports: 'No — done competing after high school',
     greek_life: 'Yes — definitely want to be involved',
     study_abroad: 'Yes — would love a semester abroad',
@@ -1919,7 +1775,7 @@ const PHASES = ['About You','Academics','Goals','Campus Life','Identity','Enviro
 const QS = [
   // PHASE 0 — ABOUT YOU
   {id:0,ph:0,key:'name',
-   text:`Let's start easy — <strong>what's your first name?</strong>`,
+   text:`Hi there! 👋 I'm your College Shepherd counselor.<br><br>I'll ask you 50+ specialized questions about your grades, interests, dream campus, location, and what matters most to you. At the end I'll build a <strong>personalized top-10 college list</strong> with reach schools, match schools, and safety schools.<br><br>You can <strong>skip any question</strong> you're not ready for and come back to it anytime. There are no wrong answers.<br><br>Let's start easy — <strong>what's your first name?</strong>`,
    type:'text',placeholder:"My name is..."},
 
   {id:1,ph:0,key:'grade',
@@ -1931,6 +1787,11 @@ const QS = [
    text:`<strong>Has anyone in your immediate family gone to a 4-year college before?</strong><br><span class="note">This helps me know how much background context to give you.</span>`,
    type:'quick',
    opts:['Yes — both parents went to college','Yes — one parent went to college','No — I\'d be the first in my family','Not sure / it\'s complicated']},
+
+  {id:3,ph:0,key:'athlete',
+   text:`<strong>Are you an athlete thinking about playing a sport in college?</strong>`,
+   type:'quick',
+   opts:['Yes — I\'m being recruited or plan to walk on','Maybe — I\'d love to play but not sure','I just want club or intramural sports','No — done competing after high school']},
 
   {id:4,ph:0,key:'learning_diff',
    text:`<strong>Do you have any learning differences or need academic support services?</strong><br><span class="note">ADHD, dyslexia, anxiety support, etc. Some schools specialize in this — knowing helps me find the right fit.</span>`,
@@ -1972,11 +1833,6 @@ const QS = [
      'Independently — minimal hand-holding',
      'Depends on the subject'
    ]},
-
-  {id:278,ph:1,key:'class_style',
-   text:`<strong>Do you prefer big lecture classes or small discussion-based seminars?</strong><br><span class="note">This matters as much as overall school size — some large universities still run small honors seminars, and some small colleges lean heavily on big intro lectures.</span>`,
-   type:'quick',
-   opts:['Big lectures are fine — I like energy and some anonymity','I want mostly small, discussion-based classes','A mix of both is ideal','No strong preference']},
 
   // PHASE 2 — GOALS & MAJOR
   {id:10,ph:2,key:'major',
@@ -2035,11 +1891,6 @@ const QS = [
    type:'quick',
    opts:['Definitely — planning on grad / professional school','Probably — likely but not certain','Maybe — depends on my career path','Probably not — want to go straight to work','No / not sure']},
 
-  {id:279,ph:2,key:'research_importance',
-   text:`<strong>How important is it to do real undergraduate research — in a lab, with faculty, or independently?</strong><br><span class="note">Big research universities often offer more of this than small teaching-focused colleges — though some small colleges punch above their weight here too.</span>`,
-   type:'quick',
-   opts:['Very important — I want to do real research as an undergrad','Somewhat — I\'d like the option if it comes up','Not really — more interested in the classroom experience','Not sure what this means yet']},
-
   // PHASE 3 — CAMPUS LIFE
   {id:20,ph:3,key:'campus_size',
    text:`<strong>How big do you want your college to be?</strong>`,
@@ -2080,7 +1931,7 @@ const QS = [
    condition:a=>a.sports_fan&&!['Not a factor at all','Not really my thing'].includes(a.sports_fan),
    text:`<strong>What sport are you most excited to root for?</strong>`,
    type:'quick',
-   opts:['College football — nothing beats Saturday game day','College basketball — March Madness, packed arenas','Baseball or softball','Soccer','Hockey','I\'ll root for whatever my school is great at']},
+   opts:['College football — nothing beats Saturday game day','College basketball — March Madness, packed arenas','Both football and basketball','Baseball or softball','Soccer','Hockey','I\'ll root for whatever my school is great at']},
 
   {id:26,ph:3,key:'sports_importance',
    condition:a=>a.sports_fan&&!['Not a factor at all','Not really my thing'].includes(a.sports_fan),
@@ -2089,42 +1940,37 @@ const QS = [
    opts:['Critical — I want national championships and ESPN coverage','Important — I want to be proud of my teams','Somewhat — enjoyable but won\'t drive my decision','Not a factor in my choice']},
 
   {id:27,ph:3,key:'play_sports',
-   text:`<strong>Are you planning on playing a varsity sport for your college?</strong>`,
+   text:`<strong>Do you want to actually play a sport in college?</strong>`,
    type:'quick',
-   opts:['Yes — I\'m being recruited or plan to walk on','Maybe — I\'d love to play but not sure','No — done competing after high school']},
+   opts:['Yes — I\'m being recruited or plan to walk on','Yes — club or intramural level is perfect','Maybe — I\'d love to stay active and compete','No — done competing after high school']},
 
   {id:271,ph:3,key:'conference_pref',
    condition:a=>a.sports_fan&&!['Not a factor at all','Not really my thing'].includes(a.sports_fan),
    text:`<strong>Is there a particular athletic conference you\'d love your school to be part of?</strong><br><span class="note">This shapes your entire game-day culture, rivalries, and the schools you\'ll be cheering against for 4 years.</span>`,
    type:'quick',
    opts:[
-     'SEC — Alabama, Georgia, Texas, Oklahoma, LSU, Tennessee (football & basketball royalty)',
-     'Big Ten — Michigan, Ohio State, Penn State, USC, Oregon, Wisconsin',
+     'SEC — Alabama, Georgia, LSU, Tennessee, Florida (football & basketball royalty)',
+     'Big Ten — Michigan, Ohio State, Penn State, Wisconsin, Michigan State',
      'ACC — Duke, UNC, Clemson, Notre Dame, Virginia, Florida State',
-     'Big 12 — BYU, Kansas, Baylor, TCU, Iowa State, Oklahoma State',
+     'Big 12 — Texas, Kansas, Baylor, TCU, Iowa State, Oklahoma State',
      'Big East — Georgetown, Villanova, Marquette, UConn (basketball-focused)',
-     'Pac-12 — Boise State, Fresno State, San Diego State, Colorado State, Oregon State, Washington State (rebuilt for 2026)',
+     'Pac-12 / West Coast — UCLA, USC, Oregon, Washington, Stanford, Cal',
      'Ivy League — Harvard, Yale, Princeton, Cornell, Dartmouth, Penn',
      'Sun Belt or Mountain West — fun atmosphere, rising programs',
      'No preference — conference doesn\'t matter to me'
    ]},
 
   {id:28,ph:3,key:'sport_name',branch:'🏅 Athlete Branch',
-   condition:a=>a.play_sports&&a.play_sports.startsWith('Yes'),
-   text:`<strong>What sport will you play in college?</strong>`,
+   condition:a=>a.play_sports&&(a.play_sports.startsWith('Yes — I\'m being recruited')||a.play_sports.startsWith('Yes — club')),
+   text:`<strong>What sport do you play?</strong>`,
    type:'quick',
    opts:['Football','Basketball','Baseball / Softball','Soccer','Swimming / Diving','Track & Field / Cross Country','Tennis','Volleyball','Lacrosse','Hockey','Golf','Wrestling / Gymnastics / Other']},
 
   {id:29,ph:3,key:'athlete_level',
-   condition:a=>a.play_sports&&a.play_sports.startsWith('Yes'),
+   condition:a=>a.play_sports&&a.play_sports.startsWith('Yes — I\'m being recruited'),
    text:`<strong>What level are you realistically targeting?</strong>`,
    type:'quick',
-   opts:['D1 — highest level, full athletic programs','D2 — competitive but more balanced with academics','D3 — I love the sport, academics come first','NAIA — smaller school athletics','Not sure what\'s realistic for me']},
-
-  {id:275,ph:3,key:'intramural_interest',
-   text:`<strong>Are you interested in club or intramural sports, even if not varsity?</strong>`,
-   type:'quick',
-   opts:['Yes — I definitely want club or intramural sports','Maybe — I\'d check it out','Not really my thing','No preference']},
+   opts:['D1 — highest level, full athletic programs','D2 — competitive but more balanced with academics','D3 — I love the sport, academics come first','NAIA — smaller school athletics','Club sports — serious but not varsity','Not sure what\'s realistic for me']},
 
   {id:30,ph:3,key:'grind_balance',
    text:`<strong>What kind of academic culture do you want?</strong>`,
@@ -2135,11 +1981,6 @@ const QS = [
    text:`<strong>What do you want to do on a typical weekend at college?</strong>`,
    type:'quick',
    opts:['Go out — parties, social scene, nightlife','Cheer at games and campus events','Explore the city — restaurants, concerts, culture','Outdoor stuff — hiking, skiing, nature','Low-key — movies, friends, campus hangouts','A mix of all of the above']},
-
-  {id:280,ph:3,key:'extracurricular_interest',
-   text:`<strong>Outside of sports and Greek life, what kind of extracurricular involvement excites you?</strong><br><span class="note">Select everything that sounds like you.</span>`,
-   type:'multi',
-   opts:['Student government or leadership','Performing arts (theater, dance, a cappella)','Student journalism, publications, or media','Volunteering and community service','Cultural or affinity student organizations','Entrepreneurship clubs or startup incubators','Outdoor/recreation clubs (hiking, climbing, skiing)','Debate, Model UN, or academic competition teams','Religious or faith-based student groups','Honestly not sure yet / open to anything']},
 
   // PHASE 4 — IDENTITY & BELONGING
   {id:32,ph:4,key:'diversity',
@@ -2184,7 +2025,7 @@ const QS = [
    type:'quick',
    opts:['Close — within 1–2 hours of home','Same region — within half a day\'s drive','Anywhere in the country — I\'m open','I\'d prefer to go far from home','Commute distance — saving money']},
 
-  {id:276,ph:6,key:'home_state',
+  {id:39,ph:6,key:'home_state',
    text:`<strong>What state do you live in?</strong><br><span class="note">Helps us flag in-state tuition savings and schools close to home.</span>`,
    type:'quick',
    opts:['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut',
@@ -2218,7 +2059,7 @@ const QS = [
    opts:['Very important — I\'ll be flying home several times a year','Somewhat — 2–3 flights a year, prefer convenience','Not a big deal — I\'ll figure out transportation','Not relevant — driving or staying close to home']},
 
   // PHASE 7 — COST & AID
-  {id:277,ph:7,key:'family_income',
+  {id:43,ph:7,key:'family_income',
    text:`<strong>What is your approximate household income?</strong><br><span class="note">This helps us estimate your real out-of-pocket cost at each school after financial aid. We never store or share this.</span>`,
    type:'quick',
    opts:[
@@ -2257,11 +2098,6 @@ const QS = [
    type:'quick',
    opts:['Extremely — I want to graduate with a job lined up','Very important — strong career services matters a lot','Somewhat — a factor but not the primary one','Not a major concern — I\'ll figure out the career side']},
 
-  {id:281,ph:8,key:'coop_importance',
-   text:`<strong>How important is a formal co-op program — paid, semester-long work experience built right into your degree?</strong><br><span class="note">Schools like Northeastern, Drexel, and Cincinnati are well-known for this; most colleges don\'t offer it at all.</span>`,
-   type:'quick',
-   opts:['Very important — I specifically want a co-op program','Interested if a strong option is available','Not a priority — I\'ll find internships on my own','Not sure what this means yet']},
-
   // PHASE 9 — FINAL
   {id:49,ph:9,key:'biggest_fear',
    text:`<strong>What\'s your biggest fear or worry about going to college?</strong><br><span class="note">Being honest helps me find schools with the support you need.</span>`,
@@ -2276,6 +2112,18 @@ const QS = [
   {id:51,ph:9,key:'schools_i_like',
    text:`<strong>Is there any college you\'ve already heard of that you kind of like?</strong><br><span class="note">This gives me a benchmark for your taste. Fine to say "none yet."</span>`,
    type:'text',placeholder:'e.g. "I like the idea of UNC" or "none yet" or "something like Williams"...'},
+
+  {id:52,ph:9,key:'hidden_gem',
+   text:`One of the things that makes <strong>College</strong><em style="color:#1a7fd4;font-style:normal">Shepherd</em> unique is our ability to surface <strong>hidden gem colleges</strong> — schools you've probably never heard of that could be a perfect fit for you.<br><br>How open are you to discovering a hidden gem?`,
+   opts:['Yes — show me at least one hidden gem I have never heard of',
+         'Absolutely — show me more hidden gems than well-known schools',
+         'A mix of well-known and hidden gems is fine',
+         'Stick mostly to schools I already know about']},
+
+  {id:52,ph:9,key:'reach_mindset',
+   text:`<strong>How do you feel about applying to a "reach" school — where your stats are below average but you love it?</strong>`,
+   type:'quick',
+   opts:['Absolutely — I\'ll apply to dream schools and see what happens','I want 1–2 reaches but mainly realistic options','I\'d rather stick with schools I\'m likely to get into','Not sure what my realistic options are yet']},
 
   {id:274,ph:9,key:'success_vision',
    text:`<strong>What does success in college look like for you?</strong><br><span class="note">Not what others expect — what genuinely matters to you.</span>`,
@@ -2295,123 +2143,46 @@ const QS = [
 ];
 
 // ─────────────────────────────────────────────
-// STATE + PER-PROFILE SESSION PERSISTENCE
-// Saves answers (and, once generated, the result) to localStorage so
-// refreshing or coming back after a failed API call doesn't lose progress.
-//
-// Stored per NAMED PROFILE, not in one shared slot -- a parent and two kids
-// on the same computer each get their own answers and their own finished
-// list, keyed off the name typed as the very first answer (QS id 0). Without
-// this, the second person to use the browser would silently overwrite (or
-// just resume into) the first person's in-progress answers -- see the Oct
-// 2026 "it said welcome back Bella" report.
+// STATE + SESSION PERSISTENCE
+// Saves answers to localStorage so refreshing or
+// coming back after a failed API call doesn't lose progress
 // ─────────────────────────────────────────────
-const PROFILES_KEY = 'cs_profiles_v1';
-let activeProfileId = null; // which saved slot the live session currently writes to -- null until a name is known
+const SAVE_KEY = 'cc_session_v4';
 
 const S = {
   qi:0, answers:{}, skipped:[], visible:[], multi:[],
-  listGenerated:false, lastResult:null, awaitingGeneration:false,
-  genRemaining:null // this profile's own "regenerations left" -- per-profile now, not shared (see getProfileGenerationsRemaining())
+  listGenerated:false, lastResult:null, awaitingGeneration:false
 };
-
-function slugifyName(name) {
-  const s = (name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  return s.substring(0, 24) || 'student';
-}
-
-function getProfiles() {
-  try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { return []; }
-}
-
-// Returning users who already have at least one saved profile on this
-// device skip the generic "before we begin" marketing screen and go
-// straight into the app, where init() shows the real "Welcome back"
-// message / resume options. First-time users (no saved profile yet) still
-// see the intro screen as before -- this never touches that first-run flow.
-function hasSavedProfile() {
-  return getProfiles().length > 0;
-}
-
-function setProfiles(list) {
-  try { localStorage.setItem(PROFILES_KEY, JSON.stringify(list)); } catch(e) {}
-}
-function profileDataKey(id) { return 'cs_profile_' + id; }
-function getProfileData(id) {
-  try { return JSON.parse(localStorage.getItem(profileDataKey(id)) || 'null'); } catch(e) { return null; }
-}
-
-// Loads a saved profile's answers/progress/result into the live session and
-// makes it the slot future saves write to.
-function switchToProfile(id) {
-  const data = getProfileData(id);
-  if (!data) return false;
-  activeProfileId = id;
-  S.answers = data.answers || {};
-  S.skipped = data.skipped || [];
-  S.qi = data.qi || 0;
-  S.lastResult = data.lastResult || null;
-  S.listGenerated = !!data.listGenerated;
-  S.genRemaining = (typeof data.genRemaining === 'number') ? data.genRemaining : null;
-  buildVisible();
-  const visibleIds = new Set(S.visible.map(q => q.id));
-  S.skipped = S.skipped.filter(sid => visibleIds.has(sid));
-  return true;
-}
-
-// Detaches the live session from any saved profile -- the next time the name
-// question is answered, saveSession() gives it a fresh slot of its own.
-function startNewProfile() {
-  activeProfileId = null;
-  Object.assign(S, {qi:0, answers:{}, skipped:[], visible:[], multi:[], listGenerated:false, lastResult:null, awaitingGeneration:false, genRemaining:null});
-  buildVisible();
-}
 
 function saveSession() {
   try {
-    // First time we know this person's name, give them their own slot
-    // instead of writing into whatever was last active on this browser.
-    if (!activeProfileId && S.answers.name) {
-      const list = getProfiles();
-      const base = slugifyName(S.answers.name);
-      let id = base, n = 2;
-      while (list.some(p => p.id === id)) { id = base + '-' + n; n++; }
-      activeProfileId = id;
-      list.push({ id, name: S.answers.name, updatedAt: Date.now(), listGenerated: false });
-      setProfiles(list);
-    }
-    if (!activeProfileId) return; // no name yet -- nothing to key the save on
-    localStorage.setItem(profileDataKey(activeProfileId), JSON.stringify({
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
       qi: S.qi,
       answers: S.answers,
-      skipped: S.skipped,
-      lastResult: S.lastResult,
-      listGenerated: S.listGenerated,
-      genRemaining: S.genRemaining
+      skipped: S.skipped
     }));
-    // Keep the profile's index entry (name/timestamp/status) current
-    const list = getProfiles();
-    const entry = list.find(p => p.id === activeProfileId);
-    if (entry) {
-      entry.name = S.answers.name || entry.name;
-      entry.updatedAt = Date.now();
-      entry.listGenerated = S.listGenerated;
-      setProfiles(list);
-    }
   } catch(e) { /* localStorage unavailable — no-op */ }
 }
 
-// Deletes the ACTIVE profile's saved data. Only ever called from an explicit
-// user action (Retake / Start Brand New) -- never automatically -- so it can
-// never wipe a sibling's saved answers or list.
-function clearSession() {
+function loadSession() {
   try {
-    if (activeProfileId) {
-      localStorage.removeItem(profileDataKey(activeProfileId));
-      setProfiles(getProfiles().filter(p => p.id !== activeProfileId));
-    }
-  } catch(e) {}
-  activeProfileId = null;
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved.answers || Object.keys(saved.answers).length === 0) return false;
+    S.answers = saved.answers;
+    S.skipped = saved.skipped || [];
+    S.qi = saved.qi || 0;
+    // Clean stale skipped IDs — rebuild visible first then filter
+    buildVisible();
+    const visibleIds = new Set(S.visible.map(q => q.id));
+    S.skipped = S.skipped.filter(id => visibleIds.has(id));
+    return true;
+  } catch(e) { return false; }
+}
+
+function clearSession() {
+  try { localStorage.removeItem(SAVE_KEY); } catch(e) {}
 }
 
 function buildVisible() {
@@ -2422,7 +2193,7 @@ function buildVisible() {
 // PROGRESS
 // ─────────────────────────────────────────────
 function updateProgress(idx) {
-  const total = S.visible.length || 50;
+  const total = S.visible.length || 46;
   const pct = Math.min(Math.round((idx / total) * 100), 98);
   document.getElementById('progfill').style.width = pct + '%';
   document.getElementById('progct').textContent = (idx + 1) + ' of ~' + total;
@@ -2485,7 +2256,7 @@ function renderReviewDrawer() {
     const ans = (S.answers[q.key] || '').substring(0, 42) + ((S.answers[q.key]||'').length > 42 ? '...' : '');
     return `<div class="drawer-item">
       <div class="di-left"><div class="di-q">${qlabel}</div><div class="di-a">${ans}</div></div>
-      <button class="di-btn" onclick="openEdit(${q.id})">Edit</button>
+      <button class="di-btn" onclick="openEdit(${q.id});toggleDrawer('reviewdrawer')">Edit</button>
     </div>`;
   }).join('');
 }
@@ -2637,117 +2408,48 @@ function clearInput() {
 function init() {
   buildVisible();
 
-  const profiles = getProfiles();
+  // Check for a saved session
+  if (loadSession()) {
+    buildVisible();
+    const answered = Object.keys(S.answers).length;
+    const name = S.answers.name ? `, ${S.answers.name}` : '';
 
-  if (profiles.length === 0) {
-    startWelcomeFlow();
-    return;
-  }
+    // Show resume banner instead of starting from scratch
+    addBubble(`Welcome back${name}! 👋 Looks like you were in the middle of your assessment — you'd answered <strong>${answered} question${answered>1?'s':''}</strong> so far.`);
 
-  if (profiles.length === 1) {
-    showProfileBanner(profiles[0]);
-    return;
-  }
+    const qrz = document.getElementById('qrzone');
+    qrz.innerHTML = '';
 
-  showProfileChooser(profiles);
-}
+    const resume = document.createElement('button');
+    resume.className = 'qr';
+    resume.textContent = '▶ Resume where I left off';
+    resume.addEventListener('click', () => {
+      clearInput();
+      // Show review button since we have answers
+      document.getElementById('reviewBtnProg').style.display = 'block';
+      document.getElementById('btnReview').style.display = 'block';
+      updateSkipUI();
+      // Jump to current question index
+      const idx = Math.min(S.qi, S.visible.length - 1);
+      askQuestion(idx);
+    });
 
-// Resumes or replays an existing profile's saved progress/result into view.
-function enterProfile(id) {
-  switchToProfile(id);
-  // Show "where am I" the moment this profile's screen appears, not only
-  // after a live generate() call -- fixes the counter going blank/stale
-  // when just viewing a previously-generated list from cache. Per-profile
-  // now, not shared -- see getProfileGenerationsRemaining().
-  updateGenCounter(getProfileGenerationsRemaining(id));
-  if (S.listGenerated && S.lastResult) {
-    renderResults(S.lastResult);
-    return;
-  }
-  clearInput();
-  document.getElementById('reviewBtnProg').style.display = 'block';
-  document.getElementById('btnReview').style.display = 'block';
-  updateSkipUI();
-  const idx = Math.min(S.qi, S.visible.length - 1);
-  askQuestion(idx);
-}
-
-// Exactly one saved profile on this device — same single "welcome back"
-// banner as before, but now branches to "view your list" when that profile
-// already has a finished result, and "start fresh" always opens a NEW
-// profile slot instead of overwriting this one.
-function showProfileBanner(profile) {
-  const qrz = document.getElementById('qrzone');
-  qrz.innerHTML = '';
-  // This profile's own generation count (see getProfileGenerationsRemaining())
-  // -- show it right on the welcome-back screen, not only after generating.
-  updateGenCounter(getProfileGenerationsRemaining(profile.id));
-  const data = getProfileData(profile.id);
-
-  if (data && data.listGenerated && data.lastResult) {
-    addBubble(`Welcome back, ${profile.name}! 👋 Your college list is ready.`);
-    const view = document.createElement('button');
-    view.className = 'qr';
-    view.textContent = `📋 View ${profile.name}'s list`;
-    view.addEventListener('click', () => enterProfile(profile.id));
     const fresh = document.createElement('button');
     fresh.className = 'qr skip-btn';
-    fresh.textContent = "That's not me — start fresh";
-    fresh.addEventListener('click', () => { startNewProfile(); startWelcomeFlow(); });
-    qrz.appendChild(view);
+    fresh.textContent = 'Start fresh instead';
+    fresh.addEventListener('click', () => {
+      clearInput();
+      clearSession();
+      Object.assign(S, {qi:0, answers:{}, skipped:[], visible:[], multi:[], listGenerated:false, lastResult:null, awaitingGeneration:false});
+      buildVisible();
+      askQuestion(0);
+    });
+
+    qrz.appendChild(resume);
     qrz.appendChild(fresh);
     return;
   }
 
-  const answered = data ? Object.keys(data.answers || {}).length : 0;
-  addBubble(`Welcome back, ${profile.name}! 👋 Looks like you were in the middle of your assessment — you'd answered <strong>${answered} question${answered>1?'s':''}</strong> so far.`);
-
-  const resume = document.createElement('button');
-  resume.className = 'qr';
-  resume.textContent = '▶ Resume where I left off';
-  resume.addEventListener('click', () => enterProfile(profile.id));
-
-  const fresh = document.createElement('button');
-  fresh.className = 'qr skip-btn';
-  fresh.textContent = "That's not me — start fresh";
-  fresh.addEventListener('click', () => { startNewProfile(); startWelcomeFlow(); });
-
-  qrz.appendChild(resume);
-  qrz.appendChild(fresh);
-}
-
-// Two or more saved profiles on this device (e.g. siblings sharing a
-// computer) — ask who's using it before touching anyone's answers.
-function showProfileChooser(profiles) {
-  const qrz = document.getElementById('qrzone');
-  qrz.innerHTML = '';
-  // No single profile is "active" yet on this screen, so there's no one
-  // counter to show up front -- each person now has their OWN generation
-  // pool (see getProfileGenerationsRemaining()), not a shared one, so each
-  // button below shows that person's own remaining count instead.
-  updateGenCounter(null);
-  addBubble(`👋 Welcome back! <strong>Who's using CollegeShepherd today?</strong>`);
-
-  profiles.slice().sort((a, b) => b.updatedAt - a.updatedAt).forEach(p => {
-    const btn = document.createElement('button');
-    btn.className = 'qr';
-    const remaining = getProfileGenerationsRemaining(p.id);
-    const remainingLabel = (typeof remaining === 'number') ? ` (${remaining} of ${CLIENT_MAX_GENERATIONS - 1} regens left)` : '';
-    btn.textContent = (p.listGenerated ? `📋 ${p.name} — list ready` : `▶ ${p.name} — in progress`) + remainingLabel;
-    btn.addEventListener('click', () => enterProfile(p.id));
-    qrz.appendChild(btn);
-  });
-
-  const fresh = document.createElement('button');
-  fresh.className = 'qr skip-btn';
-  fresh.textContent = '+ Someone new';
-  fresh.addEventListener('click', () => { startNewProfile(); startWelcomeFlow(); });
-  qrz.appendChild(fresh);
-}
-
-// Blank-slate intro + Q1 — used for a brand new device and for "start fresh" /
-// "+ someone new" from the banner/chooser above.
-function startWelcomeFlow() {
   S.qi = 0;
 
   // Welcome message before Q1
@@ -2755,8 +2457,8 @@ function startWelcomeFlow() {
   setTimeout(() => {
     removeTyping();
     addBubble(`👋 <strong>Welcome to <strong style="color:inherit">College</strong><em style="color:#1a7fd4;font-style:normal">Shepherd</em></strong>!<br><br>
-I'll ask you <strong>50+ specialized questions</strong> about your academics, interests, goals, and budget — then build a personalized top-10 college list just for you. You can <strong>skip any question</strong> you're not ready for and come back to it anytime — there are no wrong answers.<br><br>
-You can <strong>tap ✏️ on any answer</strong> to edit it at any time, or click <strong>Edit My Answers</strong> above to review everything. You get <strong>${CLIENT_MAX_GENERATIONS - 1} regenerations to use anytime over your full year of access</strong> — so answer honestly and adjust freely.`);
+I'll ask you <strong>50+ specialized questions</strong> about your academics, interests, goals, and budget — then build a personalized top-10 college list just for you.<br><br>
+You can <strong>tap ✏️ on any answer</strong> to edit it at any time, or click <strong>Edit My Answers</strong> above to review everything. You get <strong>7 regenerations today</strong> — so answer honestly and adjust freely.`);
     setTimeout(() => askQuestion(0), 400);
   }, 600);
 }
@@ -2772,7 +2474,7 @@ function askQuestion(idx) {
     showTyping();
     setTimeout(() => {
       removeTyping();
-      addBubble(`🎯 <strong>You're halfway there!</strong> Reminder — tap ✏️ on any bubble to edit an answer, or click <strong>Edit My Answers</strong> above. You can regenerate your list up to ${CLIENT_MAX_GENERATIONS - 1} times, anytime over your full year of access.`);
+      addBubble(`🎯 <strong>You're halfway there!</strong> Reminder — tap ✏️ on any bubble to edit an answer, or click <strong>Edit My Answers</strong> above. You can regenerate up to 7 times today.`);
       setTimeout(() => askQuestion(idx), 500);
     }, 600);
     return;
@@ -2859,35 +2561,8 @@ function handleSend() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // Secret bypass via URL param — ?access=shepherd2026
   const urlParams = new URLSearchParams(window.location.search);
-
-  // ── PERSONAL ACCESS LINK: ?rt=<purchase token> ──────────────────
-  // Lets a returning customer get back in from ANY device/browser, not just
-  // the one they originally purchased on -- localStorage alone can't do
-  // that. Generated once right after a verified purchase (see the
-  // ?session_id= handler below) and offered to the customer via
-  // emailMyAccessLink()/copyAccessLink(). The token itself is unchanged --
-  // this just lets it travel in a URL instead of only living in
-  // localStorage. Still fully protected server-side: an invalid, tampered,
-  // or expired token simply won't pass verifyPurchaseToken() in
-  // api/generate.js, same as it wouldn't if it had come from localStorage.
-  const resumeToken = urlParams.get('rt');
-  if (resumeToken) {
-    setPurchaseToken(resumeToken);
-    try { localStorage.setItem('cs_paid', Date.now()); } catch(e) {}
-    const pw = document.getElementById('paywall');
-    const bb = document.getElementById('beforebegin');
-    const app = document.getElementById('app');
-    if (pw) pw.style.display = 'none';
-    if (bb && !hasSavedProfile()) {
-      bb.style.display = 'flex';
-      window.scrollTo({top:0,behavior:'smooth'});
-      return;
-    }
-    if (app) app.style.display = 'block'; // only once init() will run -- otherwise an empty question box shows
-    setTimeout(() => { init(); window.scrollTo({top:0,behavior:'smooth'}); }, 100);
-    return;
-  }
 
   // ── BETA ACCESS CODE: ?beta=SPRING2026 ──────────────────
   const betaCode = urlParams.get('beta');
@@ -2916,260 +2591,161 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // ── ONE-TIME DEV TOKEN BOOTSTRAP — ?mint=<DEV_ACCESS_SECRET> ─────
-  // Solves the chicken-and-egg problem of getting a FIRST dev-access token
-  // onto a device that doesn't have one yet (after that, the existing
-  // &generate=true flow below lets a still-valid token refresh itself
-  // forever, with no secret needed). Visiting this URL once -- pasting the
-  // real DEV_ACCESS_SECRET value from the Vercel env var dashboard --
-  // mints a token via the existing POST /api/token "okBySecret" path and
-  // immediately redirects to the normal ?token=xxx handler below, which
-  // stores it in this browser's localStorage. The secret itself never
-  // touches any server code of ours beyond the existing /api/token
-  // endpoint that was already built to accept it this same way; it's
-  // never logged or stored here, only forwarded once in the POST body.
-  const mintSecret = urlParams.get('mint');
-  if (mintSecret) {
-    document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif"><div style="color:rgba(255,255,255,.4);font-size:.9rem">Setting up permanent access on this device...</div></div>';
+  // ── RANDOM DEMO MODE: ?access=shepherd2026&demo=true ─────
+  if (urlParams.get('access') === 'shepherd2026' && urlParams.get('demo') === 'true') {
+    const pw = document.getElementById('paywall');
+    const bb = document.getElementById('beforebegin');
+    const app = document.getElementById('app');
+    if (pw) pw.style.display = 'none';
+    if (bb) bb.style.display = 'none';
+    if (app) app.style.display = 'block';
+    const chatbox = document.getElementById('chatbox');
+    const loadscr = document.getElementById('loadscr');
+    if (chatbox) chatbox.style.display = 'none';
+    if (loadscr) loadscr.classList.add('show');
+    const demoMsgs = [
+      '🧭 Your college guide is being assembled...',
+      '🎓 The best years of your life are just ahead...',
+      '✨ Something amazing is being built for you...',
+      '🌟 Matching you with your perfect colleges...',
+      '📊 Analyzing thousands of college data points...',
+      '💰 Calculating real costs after financial aid...',
+      '🏛 Finding schools where you will truly belong...',
+      '📝 Crafting personalized essay angles...',
+      '🎯 Scoring fit across 5 dimensions...',
+      '🎉 Nearly there — this list was made just for you...',
+    ];
+    let demoMsgIdx = 0;
+    const demoInterval = setInterval(() => {
+      const lbl = document.getElementById('loadlbl');
+      if (lbl) lbl.textContent = demoMsgs[(demoMsgIdx = (demoMsgIdx+1) % demoMsgs.length)];
+    }, 2500);
+    fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .then(r => r.json())
+      .then(data => {
+        clearInterval(demoInterval);
+        if (loadscr) loadscr.classList.remove('show');
+        if (data.result) {
+          S.lastResult = data.result;
+          S.listGenerated = true;
+          renderResults(data.result);
+          if (chatbox) chatbox.style.display = 'none';
+          enrichWithScorecardData(data.result.colleges || [], '').then(scorecardResults => {
+            if (scorecardResults) {
+              data.result.colleges = applyRealData(scorecardResults, data.result.colleges || []);
+              // Badge only - no re-render to prevent twitching
+              document.querySelectorAll('.netprice-disclaimer').forEach(el => {
+                if (!el.dataset.v) { el.dataset.v='1'; el.insertAdjacentHTML('afterbegin','<strong style="color:#1a7fd4">✓ Verified federal data</strong> · '); }
+              });
+            }
+          });
+        } else {
+          alert('Demo error: ' + (data.error || 'Unknown error'));
+        }
+      })
+      .catch(err => {
+        clearInterval(demoInterval);
+        if (loadscr) loadscr.classList.remove('show');
+        alert('Demo failed: ' + err.message);
+      });
+    return;
+  }
+  // ── DEMO TOKEN SYSTEM ────────────────────────────────
+  // Generate a 24-hour demo token: ?access=shepherd2026&generate=true
+  if (urlParams.get('access') === 'shepherd2026' && urlParams.get('generate') === 'true') {
+    // Show loading state first
+    document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif"><div style="color:rgba(255,255,255,.4);font-size:.9rem">Generating link...</div></div>';
+    
+    // Generate token server-side
+    let demoUrl = '';
     try {
       const resp = await fetch('/api/token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secret: mintSecret })
+        body: JSON.stringify({ secret: 'shepherd2026' })
       });
       const data = await resp.json();
-      if (resp.ok && data.token) {
-        window.location.replace('/app.html?token=' + encodeURIComponent(data.token));
-        return;
-      }
-      document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;text-align:center;padding:2rem"><div style="color:#ff9999">That secret was rejected (' + (data.error || 'unknown error') + '). Double-check the DEV_ACCESS_SECRET value in Vercel and try again.</div></div>';
+      demoUrl = data.url || (window.location.origin + '/app.html?token=' + data.token);
     } catch(e) {
-      document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;text-align:center;padding:2rem"><div style="color:#ff9999">Could not reach the server. Try again in a moment.</div></div>';
+      document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif"><div style="color:#ff9999">Error generating link. Try again.</div></div>';
+      return;
     }
+    document.body.innerHTML = `
+      <div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;padding:2rem">
+        <div style="max-width:500px;text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:700;margin-bottom:.5rem">College<em style="color:#1a7fd4;font-style:normal">Shepherd</em></div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:2rem">24-Hour Demo Link Generator</div>
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem">
+            <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.1em">Your 24-Hour Demo Link</div>
+            <div style="font-size:.82rem;color:#2d9ae8;word-break:break-all;margin-bottom:1rem;font-family:monospace">${demoUrl}</div>
+            <button onclick="navigator.clipboard.writeText('${demoUrl}').then(()=>{this.textContent='✓ Copied!';setTimeout(()=>this.textContent='Copy Link',2000)})" 
+              style="background:#1a7fd4;color:#fff;border:none;padding:10px 24px;border-radius:20px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;margin-right:8px">
+              Copy Link
+            </button>
+            <button onclick="window.location.href='${demoUrl}'" 
+              style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 24px;border-radius:20px;font-family:inherit;font-size:.88rem;cursor:pointer">
+              Open Link
+            </button>
+          </div>
+          <div style="font-size:.78rem;color:rgba(255,255,255,.25);line-height:1.6">
+            This link expires in <strong style="color:rgba(255,255,255,.5)">24 hours</strong>.<br>
+            Share it with counselors, students, or press for a free demo.<br>
+            Generate a new link anytime from your master bypass URL.
+          </div>
+        </div>
+      </div>`;
     return;
   }
 
-  // ── DEV ACCESS TOKEN — ?token=xxx ─────────────────────────
-  // Replaces the old hardcoded '?access=shepherd2026' bypass, which was a
-  // plaintext word shipped in this file — anyone who viewed page source got
-  // permanent free access. A token is signed server-side (lib/devAuth.js)
-  // using a secret that lives only as a Vercel env var and is never sent to
-  // the browser; this file only ever handles the opaque token itself.
-  //
-  // Combine with:
-  //   &demo=true     → instantly generate a random sample result
-  //   &fill=bella    → pre-fill one of the sample student profiles
-  //   &generate=true → mint a fresh token link from this one (renews access)
-  const devToken = urlParams.get('token');
-  if (devToken) {
-    let devValid = false;
+  // Validate a demo token server-side
+  if (urlParams.get('token')) {
+    const token = urlParams.get('token');
+    let valid = false;
     try {
-      const resp = await fetch('/api/token?t=' + encodeURIComponent(devToken));
+      const resp = await fetch('/api/token?t=' + encodeURIComponent(token));
       const data = await resp.json();
-      devValid = data.valid === true;
-    } catch(e) { devValid = false; }
+      valid = data.valid === true;
+    } catch(e) { valid = false; }
 
-    if (devValid) {
+    if (valid) {
       const pw = document.getElementById('paywall');
       const bb = document.getElementById('beforebegin');
       const app = document.getElementById('app');
-
-      // Remember this dev token so every /api/generate call this browser
-      // makes from now on (not just this page load) can skip the purchase/
-      // anonymous generation cap entirely -- see getDevToken() and its use
-      // in generate(). Lets whoever holds a personal dev-access link test
-      // the real questionnaire/generate flow as many times as needed
-      // without burning down a purchase token's 8-generation allowance or
-      // tripping the shared anonymous per-IP limit.
-      try { localStorage.setItem('cs_dev_token', devToken); } catch(e) {}
-
-      // &generate=true — mint a fresh token from this valid one
-      if (urlParams.get('generate') === 'true') {
-        document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif"><div style="color:rgba(255,255,255,.4);font-size:.9rem">Generating link...</div></div>';
-        let demoUrl = '';
-        try {
-          const resp = await fetch('/api/token', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: devToken })
-          });
-          const data = await resp.json();
-          demoUrl = data.url || (window.location.origin + '/app.html?token=' + data.token);
-        } catch(e) {
-          document.body.innerHTML = '<div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif"><div style="color:#ff9999">Error generating link. Try again.</div></div>';
-          return;
-        }
-        document.body.innerHTML = `
-          <div style="min-height:100vh;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;padding:2rem">
-            <div style="max-width:500px;text-align:center">
-              <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:700;margin-bottom:.5rem">College<em style="color:#1a7fd4;font-style:normal">Shepherd</em></div>
-              <div style="font-size:.8rem;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:2rem">Dev Access Link</div>
-              <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem">
-                <div style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.1em">Your Link</div>
-                <div style="font-size:.82rem;color:#2d9ae8;word-break:break-all;margin-bottom:1rem;font-family:monospace">${demoUrl}</div>
-                <button onclick="navigator.clipboard.writeText('${demoUrl}').then(()=>{this.textContent='✓ Copied!';setTimeout(()=>this.textContent='Copy Link',2000)})"
-                  style="background:#1a7fd4;color:#fff;border:none;padding:10px 24px;border-radius:20px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;margin-right:8px">
-                  Copy Link
-                </button>
-                <button onclick="window.location.href='${demoUrl}'"
-                  style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 24px;border-radius:20px;font-family:inherit;font-size:.88rem;cursor:pointer">
-                  Open Link
-                </button>
-              </div>
-              <div style="font-size:.78rem;color:rgba(255,255,255,.25);line-height:1.6">
-                This link is good for 2 years, and refreshes itself automatically every time you use it.<br>
-                Add <strong style="color:rgba(255,255,255,.5)">&amp;demo=true</strong> for an instant sample result, or <strong style="color:rgba(255,255,255,.5)">&amp;fill=bella</strong> to pre-fill a sample student.
-              </div>
-            </div>
-          </div>`;
-        return;
-      }
-
-      // &demo=true — instant random sample result, no questions needed
-      if (urlParams.get('demo') === 'true') {
-        if (pw) pw.style.display = 'none';
-        if (bb) bb.style.display = 'none';
-        if (app) app.style.display = 'block';
-        const chatbox = document.getElementById('chatbox');
-        const loadscr = document.getElementById('loadscr');
-        if (chatbox) chatbox.style.display = 'none';
-        if (loadscr) loadscr.classList.add('show');
-        const demoMsgs = [
-          '🧭 Your college guide is being assembled...',
-          '🎓 The best years of your life are just ahead...',
-          '✨ Something amazing is being built for you...',
-          '🌟 Matching you with your perfect colleges...',
-          '📊 Analyzing thousands of college data points...',
-          '💰 Calculating real costs after financial aid...',
-          '🏛 Finding schools where you will truly belong...',
-          '🎯 Scoring fit across 5 dimensions...',
-          '🎉 Nearly there — this list was made just for you...',
-        ];
-        let demoMsgIdx = 0;
-        const demoInterval = setInterval(() => {
-          const lbl = document.getElementById('loadlbl');
-          if (lbl) lbl.textContent = demoMsgs[(demoMsgIdx = (demoMsgIdx+1) % demoMsgs.length)];
-        }, 2500);
-        fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dev-Token': devToken }, body: '{}' })
-          .then(r => r.json())
-          .then(data => {
-            clearInterval(demoInterval);
-            if (loadscr) loadscr.classList.remove('show');
-            if (data.result) {
-              S.lastResult = data.result;
-              S.listGenerated = true;
-              renderResults(data.result);
-              if (chatbox) chatbox.style.display = 'none';
-              enrichWithScorecardData(data.result.colleges || [], '').then(scorecardResults => {
-                if (scorecardResults) {
-                  data.result.colleges = applyRealData(scorecardResults, data.result.colleges || []);
-                  // Badge only - no re-render to prevent twitching
-                  document.querySelectorAll('.netprice-disclaimer').forEach(el => {
-                    if (!el.dataset.v) { el.dataset.v='1'; el.insertAdjacentHTML('afterbegin','<strong style="color:#1a7fd4">✓ Verified federal data</strong> · '); }
-                  });
-                }
-              });
-            } else {
-              showToast('⚠️ Demo error: ' + (data.error || 'Unknown error'));
-            }
-          })
-          .catch(err => {
-            clearInterval(demoInterval);
-            if (loadscr) loadscr.classList.remove('show');
-            showToast('⚠️ Demo failed: ' + err.message);
-          });
-        return;
-      }
-
-      // &fill=bella — pre-fill a sample student, ready to generate
-      const fillProfile = urlParams.get('fill');
-      if (fillProfile) {
-        if (pw) pw.style.display = 'none';
-        if (bb) bb.style.display = 'none';
-        if (app) app.style.display = 'block';
-        // autoFillAndGenerate handles its own display logic
-        setTimeout(() => autoFillAndGenerate(fillProfile), 300);
-        return;
-      }
-
-      // Plain ?token=xxx — real full questionnaire, paywall skipped
       if (pw) pw.style.display = 'none';
+      if (app) app.style.display = 'block';
       if (bb) {
         bb.style.display = 'flex';
         window.scrollTo({top:0,behavior:'smooth'});
         return;
       }
-      if (app) app.style.display = 'block'; // only once init() will run -- otherwise an empty question box shows
       setTimeout(() => { init(); window.scrollTo({top:0,behavior:'smooth'}); }, 100);
       return;
     } else {
-      // Token missing, expired, invalid, or dev access not configured
+      // Token expired or invalid - show friendly message
       const pw = document.getElementById('paywall');
       if (pw) {
         const msg = document.createElement('div');
         msg.style.cssText = 'background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.2);border-radius:10px;padding:12px 16px;margin-bottom:1rem;font-size:.86rem;color:#ff9999;text-align:center';
-        msg.innerHTML = '⏱ This link has expired or is invalid. Purchase access below or contact <a href="mailto:hello@collegeshepherd.com" style="color:#e8c96a">hello@collegeshepherd.com</a> for a new link.';
+        msg.innerHTML = '⏱ This demo link has expired. Purchase access below or contact <a href="mailto:hello@collegeshepherd.com" style="color:#e8c96a">hello@collegeshepherd.com</a> for a new link.';
         pw.insertBefore(msg, pw.firstChild);
       }
     }
   }
 
-  // Return from Stripe payment (verified flow) — ?session_id=...
-  const stripeSessionId = urlParams.get('session_id');
-  if (stripeSessionId) {
+  // Secret master bypass
+  if (urlParams.get('access') === 'shepherd2026') {
     const pw = document.getElementById('paywall');
     const bb = document.getElementById('beforebegin');
     const app = document.getElementById('app');
-    let verified = false;
-    if (pw) {
-      const vmsg = document.createElement('div');
-      vmsg.id = 'cs-verifying-msg';
-      vmsg.style.cssText = 'background:rgba(255,255,255,.06);border-radius:10px;padding:12px 16px;margin-bottom:1rem;font-size:.86rem;text-align:center;color:rgba(255,255,255,.7)';
-      vmsg.textContent = 'Confirming your payment...';
-      pw.insertBefore(vmsg, pw.firstChild);
-    }
-    try {
-      const resp = await fetch('/api/verify-payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ session_id: stripeSessionId })
-      });
-      const data = await resp.json();
-      if (resp.ok && data.purchaseToken) {
-        setPurchaseToken(data.purchaseToken);
-        try { localStorage.setItem('cs_paid', Date.now()); } catch(e) {} // keep legacy flag in sync as a fallback
-        // Stripe hands back the buyer's checkout email -- save it so the
-        // access-link email button below can prefill "To:" without asking
-        // the student to retype it. Never overwrites an email they may have
-        // already typed into the optional newsletter capture box.
-        if (data.email) {
-          try { if (!localStorage.getItem('cs_email')) localStorage.setItem('cs_email', data.email); } catch(e) {}
-        }
-        verified = true;
-      } else {
-        console.log('verify-payment rejected:', data && data.error);
-      }
-    } catch(e) {
-      console.log('verify-payment error:', e.message);
-    }
-    const vmsg2 = document.getElementById('cs-verifying-msg');
-    if (vmsg2) vmsg2.remove();
-    if (verified) {
-      if (pw) pw.style.display = 'none';
-      showAccessLinkBanner();
-      autoOfferAccessLink();
-      if (bb && !hasSavedProfile()) {
-        bb.style.display = 'flex';
-        window.scrollTo({top:0,behavior:'smooth'});
-        return;
-      }
-      if (app) app.style.display = 'block'; // only once init() will run -- otherwise an empty question box shows
-      setTimeout(() => { init(); window.scrollTo({top:0,behavior:'smooth'}); }, 100);
+    if (pw) pw.style.display = 'none';
+    if (app) app.style.display = 'block';
+    if (bb) {
+      bb.style.display = 'flex';
+      window.scrollTo({top:0,behavior:'smooth'});
       return;
     }
-    // Verification failed (Stripe redirect not fully configured yet, or a
-    // stale/replayed session_id) -- fall through to the legacy ?paid=true /
-    // cs_paid checks below instead of leaving a real purchaser stuck.
+    setTimeout(() => { init(); window.scrollTo({top:0,behavior:'smooth'}); }, 100);
+    return;
   }
 
   // Return from Stripe payment — unlock app
@@ -3179,31 +2755,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     const bb = document.getElementById('beforebegin');
     const app = document.getElementById('app');
     if (pw) pw.style.display = 'none';
-    if (bb && !hasSavedProfile()) {
+    if (app) app.style.display = 'block';
+    if (bb) {
       bb.style.display = 'flex';
       window.scrollTo({top:0,behavior:'smooth'});
       return;
     }
-    if (app) app.style.display = 'block'; // only once init() will run -- otherwise an empty question box shows
     setTimeout(() => { init(); window.scrollTo({top:0,behavior:'smooth'}); }, 100);
     return;
   }
 
-  // Check if already paid. The durable cs_purchase_token (set once at
-  // verified purchase) takes priority -- any returning customer with a
-  // token in localStorage always skips the paywall here regardless of how
-  // long ago they paid (the token's own 365-day validity is enforced
-  // separately and server-side, on each /api/generate call -- see
-  // LEGACY_PAID_WINDOW_MS above). cs_paid is kept only as a fallback for
-  // paths that never set a token at all (dev bypass button, beta codes).
-  // Before this fix, ONLY a 24-hour cs_paid check ran here, so a real
-  // paying customer returning a day+ later -- or anyone who unlocked via a
-  // path that doesn't set cs_paid -- hit the paywall again with no way back
-  // in, and never reached init()/the "Welcome back" flow at all.
+  // Check if already paid this session
   try {
     const paid = localStorage.getItem('cs_paid');
-    const withinLegacyWindow = paid && (Date.now() - parseInt(paid)) < LEGACY_PAID_WINDOW_MS;
-    if (getPurchaseToken() || withinLegacyWindow) {
+    if (paid && (Date.now() - parseInt(paid)) < 86400000) {
       const pw = document.getElementById('paywall');
       if (pw) pw.style.display = 'none';
       launchApp();
@@ -3219,6 +2784,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   const db = document.getElementById('devBypassBtn');
   if (db) db.addEventListener('click', () => launchApp());
 
+  // Autofill via URL param: ?access=shepherd2026&fill=bella
+  const fillProfile = urlParams.get('fill');
+  if (fillProfile && urlParams.get('access') === 'shepherd2026') {
+    // Skip Before You Begin and paywall entirely — go straight to autofill
+    const pw = document.getElementById('paywall');
+    const bb = document.getElementById('beforebegin');
+    const app = document.getElementById('app');
+    // autoFillAndGenerate handles its own display logic
+    setTimeout(() => autoFillAndGenerate(fillProfile), 300);
+    return;
+  }
   const af = document.getElementById('autoFillBtn');
   if (af) af.addEventListener('click', () => autoFillAndGenerate());
 });
@@ -3378,6 +2954,9 @@ async function generateList() {
   await doGenerate();
 }
 
+// Renders the pre-generation action buttons into qrzone.
+// Called on first arrival AND after closing the skip drawer
+// so buttons are always restored when the drawer is dismissed.
 function goToQuestion(idx) {
   S.skipped = S.skipped.filter(id => id !== (S.visible[idx] && S.visible[idx].id));
   S.qi = idx;
@@ -3385,9 +2964,13 @@ function goToQuestion(idx) {
   askQuestion(idx);
 }
 
-// Renders the pre-generation action buttons into qrzone.
-// Called on first arrival AND after closing the skip drawer
-// so buttons are always restored when the drawer is dismissed.
+function goToQuestion(idx) {
+  S.skipped = S.skipped.filter(id => id !== (S.visible[idx] && S.visible[idx].id));
+  S.qi = idx;
+  clearInput();
+  askQuestion(idx);
+}
+
 function showPreGenButtons() {
   const qrz = document.getElementById('qrzone');
   qrz.innerHTML = '';
@@ -3498,89 +3081,10 @@ async function doGenerate(retryCount) {
     profileLines.push(`TUITION PROGRAM — DC TAG ELIGIBLE: DC residents get up to $10,000/yr grant to attend any US public university at in-state rates. Extremely valuable — should be flagged on every public school recommendation.`);
   }
 
-  // State-level merit/need-based financial-aid & scholarship programs
-  // (distinct from the regional tuition-exchange programs above — these are
-  // a student's HOME-state programs for IN-state colleges, not multi-state
-  // reciprocity deals). Only states with well-documented, currently-active,
-  // officially-verifiable programs are included. Eligibility/amounts can
-  // change by legislature year to year, so always tell the family to verify
-  // at the official site before counting on it.
-  const stateMeritAid = {
-    'Tennessee': `STATE SCHOLARSHIP — TENNESSEE HOPE SCHOLARSHIP & TENNESSEE PROMISE: HOPE Scholarship pays up to $2,250/semester (freshman/sophomore) or $2,850/semester (junior/senior) at TN public and many private colleges for residents with a 21+ ACT/1060+ SAT or 3.0+ GPA — awarded automatically via the FAFSA. Tennessee Promise separately covers remaining tuition/fees (last-dollar) at any TN community or technical college for recent TN high school grads, regardless of GPA. Verify at tn.gov/collegepays and tnpromise.gov`,
-    'Georgia': `STATE SCHOLARSHIP — GEORGIA HOPE & ZELL MILLER SCHOLARSHIPS: HOPE pays a set per-credit-hour tuition amount at Georgia public colleges (USG/TCSG) for GA residents with a 3.0+ HOPE GPA. Zell Miller (higher bar — roughly 3.7+ HOPE GPA plus a strong SAT/ACT) covers full standard tuition at Georgia public colleges, or a set dollar amount (~$3,000/semester) at eligible GA private colleges. Verify at gafutures.org`,
-    'Florida': `STATE SCHOLARSHIP — FLORIDA BRIGHT FUTURES: Florida Academic Scholars (FAS) covers 100% of tuition & fees at FL public colleges for residents with roughly a 3.5 weighted GPA, qualifying SAT/ACT, and 100 service hours. Florida Medallion Scholars (FMS) covers 75% for a lower bar (roughly 3.0 GPA, lower test score, 75 service hours). Exact test-score cutoffs shift yearly — verify at floridastudentfinancialaidsg.org`,
-    'California': `STATE SCHOLARSHIP — CALIFORNIA CAL GRANT: Need-based (not merit-only) grant for CA residents attending a CA college. Cal Grant A pays tuition/fees at a UC (~$13,752/yr) or CSU (~$5,742/yr) for qualifying GPA plus financial need. Cal Grant B adds a living-expense award (~$1,648/yr first year, more after) aimed at lower-income students, including at community colleges. Awarded via the FAFSA/CA Dream Act app — no separate application. Verify current award amounts at csac.ca.gov`,
-    'New York': `STATE SCHOLARSHIP — NY TUITION ASSISTANCE PROGRAM (TAP) & EXCELSIOR SCHOLARSHIP: TAP pays roughly $1,000–$5,665/yr toward tuition at approved NY colleges based on family income (dependent students up to ~$125,000 net taxable income). Excelsior Scholarship can cover remaining SUNY/CUNY tuition (on top of TAP) for NY residents under the income cap who attend full-time and commit to staying in NY after graduating. Verify at hesc.ny.gov`,
-    'Louisiana': `STATE SCHOLARSHIP — LOUISIANA TOPS (Taylor Opportunity Program for Students): Four award tiers based on GPA + ACT (Opportunity: 2.5 GPA/20 ACT, up to Excellence: 3.5 GPA/31 ACT), paying roughly $7,400–$12,000/yr toward tuition at Louisiana colleges for LA residents who complete the required TOPS core curriculum. Verify at mylosfa.la.gov`,
-    'South Carolina': `STATE SCHOLARSHIP — SC PALMETTO FELLOWS / LIFE / HOPE SCHOLARSHIPS: Palmetto Fellows (top tier — strong GPA plus SAT 1200+/ACT 25+ or higher) pays up to roughly $7,500/yr at SC colleges. LIFE and HOPE scholarships are lower-tier alternatives for SC residents with somewhat lower GPA/test thresholds (a student qualifies for only one of the three). Verify current tiers and amounts at che.sc.gov`,
-    'West Virginia': `STATE SCHOLARSHIP — WV PROMISE SCHOLARSHIP: Pays up to $5,500/yr (tuition and mandatory fees, whichever is less) at WV public or participating independent colleges for residents with a 3.0+ GPA and qualifying coursework/test scores. Funding depends on annual legislative appropriation — confirm current-year funding status. Verify at cfwv.com`,
-    'Kentucky': `STATE SCHOLARSHIP — KENTUCKY KEES: Students earn $125–$500 per year of high school based on their annual GPA (9th–12th grade), plus up to $500/yr more for ACT/SAT score — a maximum of roughly $1,000/yr, paid out over four years of college at any eligible KY postsecondary school. Unlike most state scholarships this accrues year-by-year starting freshman year of high school, so it's worth flagging early for younger students too. Verify at kheaa.com`,
-    'Washington': `STATE SCHOLARSHIP — WASHINGTON COLLEGE GRANT: Need-based, income-tiered grant for WA residents — full award for a family of 4 at or below roughly $83,500 income, with partial awards on a sliding scale up to roughly $139,500. Covers a large share of tuition at WA public colleges (amount varies by school type, e.g. $12,700+/yr at research universities, ~$5,095/yr at community/technical colleges) and some private nonprofit schools. No separate application — awarded via the FAFSA/WASFA. Verify at wsac.wa.gov`,
-    'New Mexico': `STATE SCHOLARSHIP — NEW MEXICO OPPORTUNITY SCHOLARSHIP: Covers up to 100% of tuition and required fees at any of NM's roughly 29 public two- and four-year colleges for NM residents enrolled at least half-time (6+ credit hours) in a certificate, associate, or bachelor's program, with a 2.5 GPA to maintain it. Verify at hed.nm.gov`,
-    'Oklahoma': `STATE SCHOLARSHIP — OKLAHOMA'S PROMISE (OHLAP): Covers tuition at Oklahoma public colleges for OK residents who enroll in the program in 8th–10th grade, complete a required core curriculum, and maintain a 2.5 GPA — family income must be at or below roughly $60,000–$80,000 (varies by family size) at enrollment, and parental AGI can't exceed $100,000 when the benefit is actually used in college. Verify exact coverage and current income limits at okpromise.org`,
-    'Texas': `STATE SCHOLARSHIP — TEXAS (TEXAS Grant): Need-based grant for TX residents with significant financial need enrolled at least three-quarter time; guarantees at minimum an amount equal to tuition and required fees at Texas public colleges. Awarded automatically through the FAFSA/TASFA — no separate application. Verify at highered.texas.gov`,
-    'Indiana': `STATE SCHOLARSHIP — INDIANA 21ST CENTURY SCHOLARS: Covers full (100%) tuition for four years at any participating Indiana public college or university — but students must have enrolled in the program as income-eligible 7th or 8th graders, long before applying to college. Only relevant if an IN-based student already enrolled years ago — worth asking directly. Verify at scholars.in.gov`,
-  };
-  if (homeState && stateMeritAid[homeState]) {
-    profileLines.push(stateMeritAid[homeState]);
-  }
-
   const profile = profileLines.join('\n');
   const skippedKeys = S.skipped.map(id => { const q=QS.find(x=>x.id===id); return q?q.key:''; }).filter(Boolean);
 
-  // ── REAL COLLEGE SEARCH ─────────────────────────────────────────────────
-  // Hard-filters + scores the full ~1,944-school College Scorecard dataset
-  // against this student's actual answers (cost, size, setting, major fit,
-  // home state/region, selectivity band, Greek life, hidden-gem openness).
-  // This is real search/discovery over real data — the AI below no longer
-  // has to recall college names or stats from memory; it only picks/narrates
-  // the best 10 from this verified shortlist. Falls back to the old static
-  // RANKINGS_REF block below only if this call fails for any reason.
-  let matchShortlist = [];
-  let usedRealShortlist = false;
-  try {
-    const matchRes = await fetch('/api/match', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: S.answers, perTier: 15 })
-    });
-    if (matchRes.ok) {
-      const matchData = await matchRes.json();
-      matchShortlist = matchData.shortlist || [];
-      usedRealShortlist = matchShortlist.length > 0;
-    } else {
-      console.log('match.js returned', matchRes.status, '— falling back to static reference data');
-    }
-  } catch (e) {
-    console.log('match.js call failed, falling back to static reference data:', e.message);
-  }
-  // Keep for the post-render enrichment step (applyMatchData) so displayed
-  // numbers come from this exact same real data, not a second fuzzy lookup.
-  S.matchShortlistByName = {};
-  matchShortlist.forEach(s => { S.matchShortlistByName[s.name] = s; });
-
-  const shortlistText = matchShortlist.map(s => {
-    const parts = [
-      s.name + ' (' + s.city + ', ' + s.state + ')',
-      'tier-for-student:' + s.tierForStudent,
-      s.isHiddenGem ? 'VERIFIED-HIDDEN-GEM:true' : '',
-      'admit:' + (s.admitRatePct != null ? s.admitRatePct + '%' : 'N/A'),
-      'size:' + (s.size || 'N/A') + (s.sizeCategory ? ' (' + s.sizeCategory + ')' : ''),
-      'ownership:' + (s.ownership || '?'),
-      'est-net-price-for-this-student:' + (s.estimatedNetPrice != null ? '$' + s.estimatedNetPrice.toLocaleString() + '/yr' : 'N/A'),
-      'sticker-in-state:' + (s.tuitionInState != null ? '$' + s.tuitionInState.toLocaleString() : 'N/A'),
-      'sticker-out-of-state:' + (s.tuitionOutOfState != null ? '$' + s.tuitionOutOfState.toLocaleString() : 'N/A'),
-      '4yr-completion:' + (s.completionRate4yr != null ? Math.round(s.completionRate4yr * 100) + '%' : 'N/A'),
-      'median-earnings-10yr:' + (s.medianEarnings10yr != null ? '$' + s.medianEarnings10yr.toLocaleString() : 'N/A'),
-      (s.dominantPrograms && s.dominantPrograms.length) ? 'strong-programs:' + s.dominantPrograms.join('/') : '',
-      s.vibe ? 'CHARACTER:' + s.vibe : '',
-      (s.distinctives && s.distinctives.length) ? 'DISTINCTIVE-FACTS:' + s.distinctives.join(' | ') : '',
-    ].filter(Boolean);
-    return '- ' + parts.join(' | ');
-  }).join('\n');
-
   // ── RANKING REFERENCE DATA (sourced from College Raptor 2026, US News 2026, Princeton Review 2026) ──
-  // Fallback only — used in referenceSection below when /api/match fails.
   const RANKINGS_REF = `
 === TOP 50 OVERALL (College Raptor 2026) ===
 1.Princeton NJ Private 5% | 2.Harvard MA Private 3% | 3.MIT MA Private 4%
@@ -3758,25 +3262,26 @@ San Jose State CA | Cal Poly Pomona CA | U Houston TX | Texas A&M Corpus Christi
 Mercy College NY | St.Peter's U NJ | Hostos Community College NY | Barry U FL
 Miami Dade College FL | East Los Angeles College CA | National U CA
 
-=== ATHLETICS — D1 CONFERENCES (current as of the 2026 realignment) ===
+=== ATHLETICS — D1 CONFERENCES ===
 SEC: Alabama | Georgia | LSU | Tennessee | Florida | Auburn | Ole Miss | Mississippi State
 Kentucky | South Carolina | Texas A&M | Missouri | Vanderbilt | Arkansas | Texas | Oklahoma
 Big Ten: Michigan | Ohio State | Penn State | Wisconsin | Michigan State | Minnesota | Iowa
-Indiana | Illinois | Purdue | Nebraska | Maryland | Rutgers | Northwestern | UCLA | USC | Oregon | Washington
+Indiana | Illinois | Purdue | Nebraska | Maryland | Rutgers | Northwestern | UCLA | USC
+Oregon | Washington | USC | UCLA | Maryland | UCLA | USC | Washington
 ACC: Duke | UNC | Clemson | Notre Dame | Virginia | Virginia Tech | Florida State | NC State
-Wake Forest | Georgia Tech | Pittsburgh | Syracuse | Boston College | Louisville | Miami | Cal | Stanford | SMU
-Big 12: Kansas | Baylor | TCU | Iowa State | Oklahoma State | Kansas State | Texas Tech
+Wake Forest | Georgia Tech | Pittsburgh | Syracuse | Boston College | Louisville | Miami | Cal | Stanford
+Big 12: Texas | Kansas | Baylor | TCU | Iowa State | Oklahoma State | Kansas State | Texas Tech
 West Virginia | Cincinnati | Houston | UCF | BYU | Arizona | Arizona State | Colorado | Utah
 Big East (basketball): Georgetown | Villanova | Marquette | UConn | St.John's | Seton Hall
 Providence | Xavier | Butler | DePaul | Creighton
-Mountain West: Air Force | Hawaii | Nevada | New Mexico | Northern Illinois | San Jose State | UNLV | UTEP | Wyoming
+Mountain West: Boise State | San Diego State | Nevada | UNLV | Fresno State | Air Force
+Colorado State | Wyoming | Utah State | New Mexico | Hawaii
 Sun Belt: Appalachian State | Coastal Carolina | Georgia State | Louisiana | South Alabama
 Troy | Arkansas State | Georgia Southern | Old Dominion | Marshall | Southern Miss
 American Athletic: Memphis | Tulane | South Florida | East Carolina | Navy | Tulsa
 Missouri Valley: Illinois State | Northern Iowa | Indiana State | Valparaiso | Drake | Evansville
-Pac-12 (rebuilt for 2026-27): Oregon State | Washington State | Boise State | Fresno State
-San Diego State | Colorado State | Utah State | Texas State | Gonzaga (basketball)
-WCC: Saint Mary's | Pepperdine | Santa Clara | San Francisco | Portland | Loyola Marymount
+Pac-12 / West Coast: Traditional Stanford | Cal | Oregon | Washington | USC | UCLA | Arizona
+WCC: Gonzaga | BYU | Saint Mary's | Pepperdine | Santa Clara | San Francisco | Portland | Loyola Marymount
 Patriot League: Army | Navy | Bucknell | Colgate | Holy Cross | Lehigh | Lafayette | American
 Ivy League: Harvard | Yale | Princeton | Cornell | Dartmouth | Penn | Columbia | Brown
 
@@ -4313,41 +3818,6 @@ Maine-New Hampshire: Some reciprocal agreements
 DC students: DC Tuition Assistance Grant (DCTAG) — DC residents can attend any US public university at in-state rates up to $10,000/yr grant
 Puerto Rico/territories: Check WICHE and SREB programs for territory eligibility
 
-=== STATE-LEVEL MERIT & NEED-BASED SCHOLARSHIP PROGRAMS ===
-These are a student's HOME-state programs for IN-state colleges (not the regional
-exchange programs above, which cover attending a DIFFERENT state's schools).
-Only well-documented, officially-verifiable programs are listed. Amounts and
-eligibility shift by legislature most years — always tell the family to verify
-at the official site rather than treating these figures as locked in.
-
-Tennessee — HOPE Scholarship & Tennessee Promise: HOPE pays $2,250–$2,850/semester at TN colleges (21+ ACT/1060+ SAT or 3.0 GPA, via FAFSA). Tennessee Promise separately covers remaining tuition at any TN community/technical college, regardless of GPA. Verify at tn.gov/collegepays, tnpromise.gov
-
-Georgia — HOPE & Zell Miller Scholarships: HOPE pays set per-credit tuition at GA public colleges (3.0+ HOPE GPA). Zell Miller (3.7+ GPA plus strong test score) covers full tuition at GA public colleges or ~$3,000/semester at eligible private colleges. Verify at gafutures.org
-
-Florida — Bright Futures: Florida Academic Scholars covers 100% of tuition/fees (~3.5 GPA, qualifying test score, 100 service hours); Florida Medallion Scholars covers 75% (~3.0 GPA, lower test score, 75 service hours). Verify at floridastudentfinancialaidsg.org
-
-California — Cal Grant: Need-based. Cal Grant A pays UC (~$13,752/yr) or CSU (~$5,742/yr) tuition for qualifying GPA + need. Cal Grant B adds a living-expense award for lower-income students, including at community colleges. No separate application — FAFSA/CA Dream Act app. Verify at csac.ca.gov
-
-New York — TAP & Excelsior Scholarship: TAP pays ~$1,000–$5,665/yr based on income (dependent students up to ~$125,000). Excelsior can cover remaining SUNY/CUNY tuition for residents under the income cap who stay in NY after graduating. Verify at hesc.ny.gov
-
-Louisiana — TOPS: Four tiers by GPA+ACT (Opportunity 2.5/20 up to Excellence 3.5/31), paying ~$7,400–$12,000/yr at Louisiana colleges; requires the TOPS core curriculum. Verify at mylosfa.la.gov
-
-South Carolina — Palmetto Fellows / LIFE / HOPE: Palmetto Fellows (top tier, strong GPA + SAT 1200+/ACT 25+) pays up to ~$7,500/yr; LIFE and HOPE are lower-tier alternatives; a student qualifies for only one. Verify at che.sc.gov
-
-West Virginia — PROMISE Scholarship: Up to $5,500/yr (tuition/fees, whichever is less) for a 3.0+ GPA plus qualifying coursework/scores; subject to annual legislative funding. Verify at cfwv.com
-
-Kentucky — KEES: Accrues $125–$500 per year of high school based on annual GPA (9th–12th), plus up to $500/yr for ACT/SAT — paid out over four college years at any eligible KY school. Starts accruing freshman year of high school. Verify at kheaa.com
-
-Washington — Washington College Grant: Need-based, income-tiered; full award for a family of 4 at or below ~$83,500, partial up to ~$139,500. Covers a large share of tuition (varies by school type). No separate application — FAFSA/WASFA. Verify at wsac.wa.gov
-
-New Mexico — Opportunity Scholarship: Covers up to 100% of tuition/fees at any of NM's ~29 public colleges for residents enrolled at least half-time, 2.5 GPA to maintain. Verify at hed.nm.gov
-
-Oklahoma — Oklahoma's Promise (OHLAP): Covers tuition at OK public colleges; must enroll 8th–10th grade, complete core curriculum, 2.5 GPA; family income ~$60,000–$80,000 at enrollment (varies by family size), parental AGI capped at $100,000 when used. Verify at okpromise.org
-
-Texas — TEXAS Grant: Need-based; guarantees at minimum tuition + required fees at Texas public colleges for residents with significant financial need. Automatic via FAFSA/TASFA. Verify at highered.texas.gov
-
-Indiana — 21st Century Scholars: Covers full (100%) tuition for four years at participating Indiana public colleges — but students must have enrolled as income-eligible 7th/8th graders, well before applying to college. Verify at scholars.in.gov
-
 === CANADIAN SCHOOLS (popular with US students) ===
 McGill University Montreal QC | U of Toronto ON | U of British Columbia BC
 Queen's University ON | U of Waterloo ON | McMaster ON | Dalhousie NS | U of Victoria BC
@@ -4360,34 +3830,24 @@ Erasmus University Netherlands | Sciences Po France | IE Business School Spain
 ESADE Spain | HSG Switzerland | U of Amsterdam Netherlands
 `
 
-  const referenceSection = usedRealShortlist
-    ? `REAL CANDIDATE SCHOOLS — this is the ONLY list you may choose from. Every figure below comes straight from live U.S. Dept. of Education College Scorecard data for THIS student's specific situation (major fit, cost for their income bracket, size/setting preference, home-state value, and a mechanically-computed reach/match/safety tier vs. their academic profile):
-${shortlistText}
-
-STRICT RULES:
-- Choose your 10 schools ONLY from the list above, using the exact name given. Never invent, substitute, or add a school that is not in this list.
-- Use the exact admit rate, net price, tuition, completion rate, and earnings figures given above for each school — do not estimate or invent your own numbers.
-- The "tier-for-student" value given is a mechanical estimate based on admit rate vs. this student's academic profile — use it as your primary guide for the reach/match/safety label, but you may adjust individual schools with good judgment if the CHARACTER/DISTINCTIVE-FACTS suggest otherwise. Your 10 picks must be exactly 2 reach, 4 match, and 3 safety (9 schools), PLUS exactly 1 additional pick — for 10 total — that is flagged "VERIFIED-HIDDEN-GEM:true" above; that 10th pick still needs its own real reach/match/safety tier label like every other school, it's simply required to also be one of the flagged ones.
-- Schools with a CHARACTER line and DISTINCTIVE-FACTS have real, researched detail — draw directly on it for "why", highlights, and fun facts. Schools WITHOUT those fields have only verified hard data (cost, size, admissions, programs) and no researched color yet — for those, keep "why"/highlights/funFacts grounded in the real facts given (location, size, program strength, cost, outcomes) rather than inventing campus-culture claims you have no data for. It's fine for a data-only school's highlights to be more factual/less colorful than a researched one's — don't compensate by making things up.
-- HIDDEN GEMS: "VERIFIED-HIDDEN-GEM:true" marks schools that are genuinely under-the-radar AND have strong real outcomes (not just small or obscure) — every tier above has at least a few of these to choose from. Pick one you can honestly sell as a great, lesser-known find for this specific student; set "isHiddenGem":true on that one college in your JSON output and false on the other 9.`
-    : `REFERENCE DATA (static fallback — the live college search was temporarily unavailable for this request, so ground your picks in this list; it is not exhaustive and may be less current):
-${RANKINGS_REF}`;
-
   const prompt = `You are an expert college counselor known for finding hidden gem colleges that are perfect fits. Return ONLY valid JSON for this student. No markdown.
 
 CRITICAL INSTRUCTIONS:
 - Each school must be genuinely matched to THIS student's specific profile — not generic recommendations.
-- HIDDEN GEMS: exactly 1 of the 10 colleges you return must be a genuine hidden gem — a lesser-known school (smaller college, regional university, liberal arts college, honors program, or a school strong in the student's specific area but not nationally famous) that is an outstanding fit for THIS student. Set "isHiddenGem":true on that one college only, false on the other 9.
+- HIDDEN GEMS: Based on the student's hidden_gem preference in their profile, include the appropriate number of lesser-known schools (smaller colleges, regional universities, liberal arts colleges, honors programs, schools strong in their specific area but not nationally famous).
+- If student wants hidden gems, surface schools they have almost certainly never heard of that are outstanding fits.
 - If student mentioned specific schools they like, also consider similar but less obvious alternatives.
 - Consider: specialized programs, unique campus cultures, strong alumni networks in specific fields, exceptional value, distinctive locations.
 - ANTI-REPETITION: Do not default to the same handful of well-known "safe value" flagship publics (e.g. Indiana, Ohio State, Purdue, Penn State) just because they're commonly recommended in general — only include one of those if it is a genuinely standout match for THIS profile. Actively vary your picks across different student profiles; treat it as a failure mode if two students with meaningfully different majors, regions, budgets, or campus preferences end up with substantially overlapping lists.
+- Use REFERENCE DATA below to ground your picks in real schools and real rankings/acceptance-rate context — it is not an exhaustive or required list, just a sanity check against hallucinated names and stats.
 
-${referenceSection}
+REFERENCE DATA:
+${RANKINGS_REF}
 
 STUDENT: ${profile}
 
-Return this exact JSON structure with exactly 10 colleges: 2 reach, 4 match, 3 safety, plus 1 of the 10 must be a verified hidden gem (set "isHiddenGem":true on that one college only, false on the rest). Label tier as reach, match, or safety:
-{"studentName":"first name","personalSummary":"2 sentences","colleges":[{"rank":1,"name":"University Name","location":"City ST","tier":"reach","isHiddenGem":false,"why":"one sentence","acceptanceRate":"X%","size":"Large","fitScores":{"academic":8,"campusVibe":7,"costFit":7,"location":8,"socialLife":7},"netPrice":{"estimated":"$25,000/yr","sticker":"$55,000/yr","savings":"$30,000/yr","basis":"income bracket","tuition":"$45,000","housing":"$12,000","meals":"$5,000","totalCOA":"$62,000"},"highlights":["fact1","fact2"],"funFacts":[{"emoji":"🏆","fact":"notable fact"},{"emoji":"💼","fact":"career fact"}],"rankings":{"usNews":"#50","forbes":"#60","princetonReview":"Best Value","moneyMag":"#55","wsj":"#45","studentFaculty":"15:1"},"regretScore":{"score":2,"label":"Low Risk","reason":"good fit"},"tagCategory":"Liberal Arts"}],"nextSteps":["step1","step2"],"topPick":{"school":"University Name","reason":"best fit","tradeoff":"one tradeoff"},"top3":["School1","School2","School3"],"studentArchetype":"Driven Scholar"}`;
+Return this exact JSON structure with exactly 10 colleges (3-4 reach, 4-5 match, 2-3 safety). Label tier as reach, match, or safety:
+{"studentName":"first name","personalSummary":"2 sentences","colleges":[{"rank":1,"name":"University Name","location":"City ST","tier":"reach","why":"one sentence","acceptanceRate":"X%","size":"Large","fitScores":{"academic":8,"campusVibe":7,"costFit":7,"location":8,"socialLife":7},"netPrice":{"estimated":"$25,000/yr","sticker":"$55,000/yr","savings":"$30,000/yr","basis":"income bracket","tuition":"$45,000","housing":"$12,000","meals":"$5,000","totalCOA":"$62,000"},"highlights":["fact1","fact2"],"funFacts":[{"emoji":"🏆","fact":"notable fact"},{"emoji":"💼","fact":"career fact"}],"rankings":{"usNews":"#50","forbes":"#60","princetonReview":"Best Value","moneyMag":"#55","wsj":"#45","studentFaculty":"15:1"},"regretScore":{"score":2,"label":"Low Risk","reason":"good fit"},"tagCategory":"Liberal Arts"}],"nextSteps":["step1","step2"],"topPick":{"school":"University Name","reason":"best fit","tradeoff":"one tradeoff"},"top3":["School1","School2","School3"],"studentArchetype":"Driven Scholar","essayAngles":[{"title":"title","hook":"hook","why":"why"}]}`;
 
   try {
     let res, data;
@@ -4426,23 +3886,13 @@ Return this exact JSON structure with exactly 10 colleges: 2 reach, 4 match, 3 s
       let result;
       try { result = JSON.parse(raw); }
       catch(pe) { showError(`Parse error: ${pe.message}`); return; }
-      S.listGenerated = true; S.lastResult = result; saveSession(); renderResults(result); return;
+      S.listGenerated = true; S.lastResult = result; clearSession(); renderResults(result); return;
     }
 
     // ── PRODUCTION: call our Vercel proxy ───────────────
-    const genHeaders = { 'Content-Type': 'application/json' };
-    const genToken = getPurchaseToken();
-    if (genToken) genHeaders['X-Purchase-Token'] = genToken;
-    const genDevToken = getDevToken();
-    if (genDevToken) genHeaders['X-Dev-Token'] = genDevToken;
-    // Tells the server WHICH named profile on this purchase is generating,
-    // so each person gets their own cap instead of sharing one pool (see
-    // the per-profile cap in api/generate.js and MAX_GENERATIONS in
-    // lib/purchaseAuth.js).
-    if (activeProfileId) genHeaders['X-Profile-Id'] = activeProfileId;
     res = await fetch('/api/generate', {
       method: 'POST',
-      headers: genHeaders,
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt, max_tokens: 16000 })
     });
 
@@ -4462,17 +3912,9 @@ Return this exact JSON structure with exactly 10 colleges: 2 reach, 4 match, 3 s
     clearInterval(iv);
     ls.classList.remove('show');
 
-    // Handle rate limit (429) -- two genuinely different cases the server
-    // tells apart via data.capReached:
-    //  - capReached: a real purchase hit its lifetime generation cap. This
-    //    never resets -- there's no "come back tomorrow" here.
-    //  - rateLimited without capReached: the anonymous/no-token visitor
-    //    limit, which really is a rolling 24h window and does reset.
+    // Handle rate limit (429)
     if (res.status === 429 || data.rateLimited) {
-      showRateLimit(
-        data.error || `You've used all ${data.limit || CLIENT_MAX_GENERATIONS} generations included with your purchase.`,
-        !!data.capReached
-      );
+      showRateLimit(data.error || `You've used all ${data.limit || 7} generations for today.`, data.resetAt);
       return;
     }
 
@@ -4492,17 +3934,10 @@ Return this exact JSON structure with exactly 10 colleges: 2 reach, 4 match, 3 s
       return;
     }
 
-    // Show remaining generations counter. This is now THIS PROFILE's own
-    // count (see the per-profile cap in api/generate.js), so stash it into
-    // S too -- saveSession() below persists it to this profile's slot so
-    // it's still shown correctly on a later visit without another call.
+    // Show remaining generations counter
     if (typeof data.remaining === 'number') {
       updateGenCounter(data.remaining);
-      S.genRemaining = data.remaining;
     }
-    // Server bumps the generation count and returns a fresh signed token --
-    // store it so the next request reports the right count/cap.
-    if (data.purchaseToken) setPurchaseToken(data.purchaseToken);
 
     let raw = data.text.trim();
     raw = raw.replace(/^```json\s*/i,'').replace(/^```\s*/i,'').replace(/\s*```$/i,'').trim();
@@ -4545,7 +3980,7 @@ Return this exact JSON structure with exactly 10 colleges: 2 reach, 4 match, 3 s
 
     S.listGenerated = true;
     S.lastResult = result;
-    saveSession(); // Persist the finished list to this profile's slot so it survives a refresh
+    clearSession(); // List generated — no need to keep session data
     renderResults(result);
 
   } catch(err) {
@@ -4583,46 +4018,38 @@ function showWaiting(attempt) {
 function updateGenCounter(remaining) {
   const el = document.getElementById('gencounter');
   if (!el) return;
-  if (remaining === null || typeof remaining !== 'number' || Number.isNaN(remaining)) {
-    el.style.display = 'none';
-    return;
-  }
   if (remaining <= 2) {
     el.style.color = '#c0392b';
-    el.innerHTML = `⚠ <strong>${remaining} regeneration${remaining !== 1 ? 's' : ''}</strong> remaining`;
+    el.innerHTML = `⚠ <strong>${remaining} generation${remaining !== 1 ? 's' : ''}</strong> remaining today`;
   } else {
     el.style.color = 'var(--tmu)';
-    el.innerHTML = `${remaining} of ${CLIENT_MAX_GENERATIONS - 1} regenerations remaining`;
+    el.innerHTML = `${remaining} of 7 generations remaining today`;
   }
   el.style.display = 'block';
 }
 
-// capReached: true for a real purchase that hit its lifetime generation cap
-// (never resets -- see MAX_GENERATIONS in lib/purchaseAuth.js); false/
-// undefined for the anonymous/no-token visitor limit, which really is a
-// rolling 24h window and does reset. These get genuinely different copy --
-// conflating them (as this used to) is exactly what caused the "I thought
-// this was 7 a day" confusion on 2026-10-05.
-function showRateLimit(msg, capReached) {
+function showRateLimit(msg, resetAt) {
   document.getElementById('loadscr').classList.remove('show');
   document.getElementById('chatbox').style.display = 'flex';
 
-  const body = capReached ? `
-    <strong>You've used all your generations.</strong><br><br>
-    ${msg}<br><br>
-    <div style="background:var(--goldwash);border-radius:8px;padding:10px 13px;margin-top:8px;font-size:.95rem;line-height:1.6;border-left:3px solid var(--gold)">
-      💡 <strong>Your answers and list are saved</strong> — they're not going anywhere. This is a one-time total included with your purchase, not a daily limit, so it won't refresh on its own.<br><br>
-      Need another generation? <a href="mailto:hello@collegeshepherd.com" style="color:var(--gold);font-weight:600">Email hello@collegeshepherd.com →</a>
-    </div>` : `
+  let resetMsg = '';
+  if (resetAt) {
+    const hoursLeft = Math.ceil((resetAt - Date.now()) / 3600000);
+    const minsLeft  = Math.ceil((resetAt - Date.now()) / 60000);
+    resetMsg = hoursLeft > 1
+      ? `Your limit resets in <strong>${hoursLeft} hours</strong>.`
+      : `Your limit resets in <strong>${minsLeft} minutes</strong>.`;
+  }
+
+  addBubble(`
     <strong>Daily limit reached.</strong><br><br>
     ${msg}<br><br>
+    ${resetMsg}<br><br>
     <div style="background:var(--goldwash);border-radius:8px;padding:10px 13px;margin-top:8px;font-size:.95rem;line-height:1.6;border-left:3px solid var(--gold)">
       💡 <strong>Your answers and list are saved.</strong> Come back tomorrow and click "Try again" — you won't lose any progress.<br><br>
-      Want to skip the wait? <a href="#" onclick="document.getElementById('app').style.display='none';document.getElementById('paywall').style.display='flex';window.scrollTo({top:0,behavior:'smooth'})" style="color:var(--gold);font-weight:600">Get full access →</a>
+      Want unlimited access? <a href="#" onclick="document.getElementById('app').style.display='none';document.getElementById('paywall').style.display='flex';window.scrollTo({top:0,behavior:'smooth'})" style="color:var(--gold);font-weight:600">Upgrade your plan →</a>
     </div>
-  `;
-
-  addBubble(body);
+  `);
   document.getElementById('chatfeed').scrollTop = 99999;
 
   // Update counter to show 0
@@ -4686,6 +4113,11 @@ function renderResults(data) {
   }
 
   html += `
+    <div class="tierleg">
+      <div class="tli"><div class="tldot" style="background:var(--gold)"></div>Reach</div>
+      <div class="tli"><div class="tldot" style="background:var(--navy)"></div>Match</div>
+      <div class="tli"><div class="tldot" style="background:#2d5a8e"></div>Safety</div>
+    </div>
     <div class="cgrid">`;
 
   // Sort: match first, then reach, then safety
@@ -4738,10 +4170,7 @@ function renderResults(data) {
                 <div class="ccloc">🏛 ${c.location} &nbsp;·&nbsp; ${c.size} &nbsp;·&nbsp; ~${c.acceptanceRate}</div>
               </div>
             </div>
-            <span style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-              ${c.isHiddenGem ? '<span class="tierbadge" style="background:#5b3a8e;color:#fff" title="A genuinely strong school most families have never heard of">💎 Hidden Gem</span>' : ''}
-              <span class="tierbadge ${t.tb}">${t.label}</span>
-            </span>
+            <span class="tierbadge ${t.tb}">${t.label}</span>
           </div>
           <div class="ccwhy">${c.why}</div>
 
@@ -4750,19 +4179,6 @@ function renderResults(data) {
                 if (!np || !np.estimated) return '';
                 const sav = np.savings ? '<span class="netprice-savings">Save '+np.savings+'</span>' : '';
                 const ins = np.inStateSavings ? ' <span style="font-size:.95rem;color:#1a5c2a;font-weight:600">(in-state rate)</span>' : '';
-                // "Affordability myth-buster": elite private colleges with generous
-                // need-based aid can end up cheaper than public in-state options for
-                // many families -- the exact phenomenon covered in the WSJ's Nov 2026
-                // piece on Williams/Swarthmore/Grinnell (see college-knowledge-base-plan.md,
-                // "Affordability myth-buster" section, 2026-11-07). Detected generically
-                // from the real numbers already shown here, not tied to specific school names.
-                const parseMoney = (s) => { const m = /([\d,]+)/.exec(s||''); return m ? parseInt(m[1].replace(/,/g,''),10) : null; };
-                const stickerNum = parseMoney(np.sticker);
-                const estimatedNum = parseMoney(np.estimated);
-                const isAidBargain = stickerNum != null && estimatedNum != null && stickerNum >= 45000 && estimatedNum <= stickerNum * 0.5;
-                const bargainNote = isAidBargain
-                  ? '<div class="netprice-mythbuster">💡 <strong>Don\'t rule this one out on sticker price.</strong> Schools with strong need-based aid can end up cheaper than public in-state options once your real financial-aid package is factored in — this is one of those cases.</div>'
-                  : '';
                 return '<div class="netprice-wrap">'
                   +'<div class="netprice-label">Estimated Cost After Aid <span style="font-size:.65rem;font-weight:400;color:rgba(255,255,255,.35)">— verify with college Net Price Calculator</span></div>'
                   +'<div class="netprice-amount">'+np.estimated+ins+'</div>'
@@ -4774,7 +4190,6 @@ function renderResults(data) {
   +(np.totalCOA ? '<span class="np-item np-total">Total COA: <strong>'+np.totalCOA+'</strong></span>' : '')
   +'</div>' : '')
 +('<div class="netprice-disclaimer">Based on '+(np.basis||'your income bracket'))+((np.basis&&np.basis.toLowerCase().includes('wue'))?'<span class="wue-badge">WUE Rate</span>':'')+'. Estimates vary — file FAFSA for official figures.</div>'
-                  +bargainNote
                   +'</div>';
               })()}
 
@@ -4837,36 +4252,20 @@ function renderResults(data) {
   rc.innerHTML = html;
   rc.style.display = 'block';
 
-  // Enrich with real data — PRIMARY source is the exact shortlist we already
-  // handed the AI (S.matchShortlistByName): it's a guaranteed exact-name
-  // match on data we already verified, so no extra network round-trip or
-  // fuzzy-name lookup is needed for anything the AI picked from that list.
+  // Enrich with real College Scorecard data
   const incomeLevel = S.answers.family_income || '';
-  const matchByName = S.matchShortlistByName || {};
-  const matchedNow = applyMatchData(matchByName, data.colleges || []);
-  data.colleges = matchedNow.colleges;
-  if (matchedNow.anyMatched) {
-    document.querySelectorAll('.netprice-disclaimer').forEach(el => {
-      if (!el.dataset.v) { el.dataset.v='1'; el.insertAdjacentHTML('afterbegin','<strong style="color:#1a7fd4">✓ Verified federal data</strong> · '); }
-    });
-  }
-  // FALLBACK ONLY: any college the AI returned that isn't an exact match in
-  // our own shortlist (e.g. it ignored the strict-list instruction, or the
-  // match step was unavailable this run) still gets a best-effort live
-  // Scorecard lookup by name, same as the old behavior.
-  const unmatchedColleges = (data.colleges || []).filter(c => !matchByName[c.name]);
-  if (unmatchedColleges.length) {
-    enrichWithScorecardData(unmatchedColleges, incomeLevel).then(scorecardResults => {
-      if (scorecardResults) {
-        data.colleges = applyRealData(scorecardResults, data.colleges || []);
-        document.querySelectorAll('.netprice-disclaimer').forEach(el => {
-          if (!el.dataset.v) { el.dataset.v='1'; el.insertAdjacentHTML('afterbegin','<strong style="color:#1a7fd4">✓ Verified federal data</strong> · '); }
-        });
-      }
-    });
-  }
+  enrichWithScorecardData(data.colleges || [], incomeLevel).then(scorecardResults => {
+    if (scorecardResults) {
+      data.colleges = applyRealData(scorecardResults, data.colleges || []);
+      // Badge only - no re-render to prevent twitching
+      document.querySelectorAll('.netprice-disclaimer').forEach(el => {
+        if (!el.dataset.v) { el.dataset.v='1'; el.insertAdjacentHTML('afterbegin','<strong style="color:#1a7fd4">✓ Verified federal data</strong> · '); }
+      });
+    }
+  });
 
   renderNextSteps(data);
+  renderEssaySection(data);
   // Show share section
   setTimeout(() => {
     const ss = document.getElementById('shareSection');
@@ -4884,19 +4283,6 @@ function toggleRanks(btn) {
   body.style.display = open ? 'none' : 'block';
   btn.dataset.open = String(!open);
   btn.classList.toggle('open', !open);
-}
-
-// Expands/collapses a school card's "Fun Facts" section -- was referenced
-// by the onclick on that section's header but never actually defined
-// anywhere, so clicking it did nothing (silent console error). Body starts
-// rendered with the "show" class already on it (see where '#'+id is built),
-// so the first click here collapses it, matching the down-arrow icon.
-function toggleFF(id) {
-  const body = document.getElementById(id);
-  const arrow = document.getElementById('arr_' + id);
-  if (!body) return;
-  body.classList.toggle('show');
-  if (arrow) arrow.classList.toggle('open');
 }
 // ─────────────────────────────────────────────
 // NEXT STEPS + EXPORT
@@ -4923,43 +4309,6 @@ async function enrichWithScorecardData(colleges, incomeLevel) {
   }
 }
 
-// Primary enrichment path: overlay each college with the exact real-data
-// record we already fetched from /api/match for it (guaranteed exact-name
-// match, since the AI was instructed to choose only from that list).
-function applyMatchData(matchByName, colleges) {
-  let anyMatched = false;
-  const enrichedColleges = (colleges || []).map(college => {
-    const real = matchByName[college.name];
-    if (!real) return college;
-    anyMatched = true;
-    const enriched = { ...college };
-    if (real.admitRatePct != null) enriched.acceptanceRate = real.admitRatePct + '%';
-    if (real.completionRate4yr != null) enriched.gradRate = Math.round(real.completionRate4yr * 100) + '%';
-    enriched.netPrice = enriched.netPrice || {};
-    if (real.estimatedNetPrice != null) {
-      enriched.netPrice.estimated = '$' + real.estimatedNetPrice.toLocaleString() + '/yr';
-      enriched.netPrice.verified = true;
-    }
-    if (real.tuitionOutOfState != null) enriched.netPrice.sticker = '$' + real.tuitionOutOfState.toLocaleString() + '/yr';
-    enriched.netPrice.basis = 'College Scorecard (federal data) · income-bracket estimate';
-    // Recompute savings from these verified numbers rather than leaving the
-    // AI's original (pre-enrichment) guess in place -- otherwise the "Save $X"
-    // badge could disagree with the real sticker/estimated figures shown right
-    // next to it. Found 2026-11-07 while adding the affordability myth-buster
-    // note above; see college-knowledge-base-plan.md for detail.
-    if (real.estimatedNetPrice != null && real.tuitionOutOfState != null) {
-      const diff = real.tuitionOutOfState - real.estimatedNetPrice;
-      enriched.netPrice.savings = diff > 0 ? ('$' + Math.round(diff).toLocaleString() + '/yr') : null;
-    }
-    if (real.medianEarnings10yr != null) {
-      enriched.rankings = enriched.rankings || {};
-      enriched.rankings.payScale = '$' + real.medianEarnings10yr.toLocaleString() + ' median (10yr)';
-    }
-    return enriched;
-  });
-  return { colleges: enrichedColleges, anyMatched };
-}
-
 function applyRealData(scorecardResults, colleges) {
   if (!scorecardResults) return colleges;
   return colleges.map(college => {
@@ -4981,6 +4330,34 @@ function applyRealData(scorecardResults, colleges) {
     }
     return enriched;
   });
+}
+
+function renderEssaySection(data) {
+  const el = document.getElementById('essaysection');
+  if (!el) return;
+  const angles = data.essayAngles || [];
+  if (!angles.length) return;
+
+  el.innerHTML = `
+    <div class="essay-section">
+      <div class="essay-hdr">
+        <div class="essay-ey">College Shepherd ✦ Essay Guide</div>
+        <h2>What Should You Write About?</h2>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);font-style:italic;margin-bottom:.5rem">These are AI-generated starting points. Personalize each with your own story and voice.</p>
+        <p>Based on everything you told us, here are ${angles.length} essay angles that could work for you — each tied to something real from your life.</p>
+      </div>
+      <div class="essay-card">
+        ${angles.map((a,i) => `
+          <div class="essay-topic">
+            <div class="essay-topic-num">Angle ${i+1}</div>
+            <div class="essay-topic-title">${a.title}</div>
+            <div class="essay-topic-why">${a.hook} <em style="color:var(--tmu)">${a.why}</em></div>
+          </div>`).join('')}
+        <p style="font-size:.95rem;color:var(--tmu);margin-top:1rem;line-height:1.6">
+          💡 These are starting points — the best essays go deeper than the topic. Pick the one that makes you feel something and start writing freely. You can always change direction.
+        </p>
+      </div>
+    </div>`;
 }
 
 function renderNextSteps(data) {
@@ -5016,12 +4393,11 @@ function renderNextSteps(data) {
 
       <div class="nsfooter">
         <button class="btngh" onclick="restartApp()">↩ Retake Assessment</button>
-        <button class="btngh" onclick="switchUser()" style="border-color:rgba(45,143,224,.4);color:#7fc1f0">🔄 Not you? Switch User</button>
+        <button class="btngh" onclick="startBrandNew()" style="border-color:rgba(255,100,100,.4);color:#ff9999">🗑 Start Brand New</button>
         <button class="btngh" onclick="savePDF()">💾 Save as PDF</button>
         <button class="btngh" onclick="printList()">🖨 Print</button>
         <button class="btngh" onclick="openEmailModal()">✉ Email My List</button>
         <button class="btngh" onclick="copyListText()">📋 Copy Text</button>
-        <button class="btngh" onclick="emailMyAccessLink()" title="A private link only you should use -- lets you get back into your own saved list from any device">🔑 Email Me My Access Link</button>
       </div>
 
       <!-- SHARE SECTION -->
@@ -5032,6 +4408,7 @@ function renderNextSteps(data) {
           <button class="share-btn share-btn-primary" onclick="shareToSocial()">🔗 Share My Top 10</button>
           <button class="share-btn share-btn-ghost" onclick="copyShareLink()">📋 Copy Link</button>
           <button class="share-btn share-btn-ghost" onclick="shareToInstagram()">📸 Instagram Story</button>
+          <button class="share-btn share-btn-parent" onclick="askParentToPay()">💌 Send to My Parents</button>
         </div>
         <div class="share-link-wrap" id="shareLinkWrap" style="display:none">
           <span class="share-link-url" id="shareLinkUrl"></span>
@@ -5060,9 +4437,7 @@ function buildShareData() {
   const shareData = {
     id: shareId,
     name: d.studentName || 'A student',
-    // No summary field -- d.personalSummary can name family income, first-gen
-    // status, etc., and a 120-char truncation doesn't actually hide that since
-    // it's usually right at the start of the sentence.
+    summary: d.personalSummary ? d.personalSummary.substring(0, 120) + '...' : '',
     colleges: (d.colleges || []).slice(0, 10).map(c => ({
       rank: c.rank,
       name: c.name,
@@ -5081,9 +4456,6 @@ function buildShareData() {
   return shareId;
 }
 
-// Full self-contained link — all the data lives in the URL itself, so it
-// works cross-device with no server round trip. This is the long, ugly-
-// looking ?d=... link; kept as the guaranteed-to-work fallback.
 function getShareUrl() {
   const base = window.location.origin + window.location.pathname.replace('app.html', '');
   const d = S.lastResult;
@@ -5105,49 +4477,8 @@ function getShareUrl() {
   }
 }
 
-// Short, server-backed link — posts the same compact summary to /api/share,
-// which stores it in KV (if connected) under a short id. Returns null on any
-// failure (no KV connected, network error, timeout) so the caller can fall
-// back to getShareUrl() instead of ever blocking sharing on this working.
-async function getShortShareUrl() {
-  const d = S.lastResult;
-  if (!d) return null;
-  const miniData = {
-    n: d.studentName || 'A Student',
-    c: (d.colleges||[]).slice(0,10).map(x=>({r:x.rank,n:x.name,l:x.location,t:x.tier,a:x.acceptanceRate,p:x.netPrice&&x.netPrice.estimated})),
-    cr: new Date().toISOString()
-  };
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3000); // never let a slow/broken endpoint stall sharing
-  try {
-    const res = await fetch('/api/share', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(miniData),
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data.id) return null;
-    const base = window.location.origin + window.location.pathname.replace('app.html', '');
-    return base + 'share.html?id=' + data.id;
-  } catch(e) {
-    clearTimeout(timeout);
-    return null; // KV not configured, offline, timed out, etc. -- fall back silently
-  }
-}
-
-// Preferred entry point for every "share" action — short link when possible,
-// the original long self-contained link otherwise. Always resolves to SOME
-// usable URL (or null if there's genuinely no result yet to share).
-async function getBestShareUrl() {
-  const short = await getShortShareUrl();
-  return short || getShareUrl();
-}
-
-async function shareToSocial() {
-  const url = await getBestShareUrl();
+function shareToSocial() {
+  const url = getShareUrl();
   if (!url) return;
   const d = S.lastResult;
   const top3 = (d.colleges || []).slice(0, 3).map(c => c.name).join(', ');
@@ -5170,9 +4501,9 @@ async function shareToSocial() {
   }
 }
 
-async function copyShareLink() {
+function copyShareLink() {
   gtag('event', 'share', { event_category: 'engagement', method: 'copy_link' });
-  const url = await getBestShareUrl();
+  const url = getShareUrl();
   if (!url) return;
   const wrap = document.getElementById('shareLinkWrap');
   const urlEl = document.getElementById('shareLinkUrl');
@@ -5191,8 +4522,8 @@ function copyShareLinkDirect() {
   });
 }
 
-async function shareToInstagram() {
-  const url = await getBestShareUrl();
+function shareToInstagram() {
+  const url = getShareUrl();
   if (!url) return;
   const d = S.lastResult;
   const top3 = (d.colleges || []).slice(0, 3).map(c => c.name).join('\n');
@@ -5203,11 +4534,14 @@ async function shareToInstagram() {
 }
 
 function askParentToPay() {
+  const d = S.lastResult;
+  const top3 = (d.colleges || []).slice(0, 3).map(c => c.name).join(', ');
+  const studentName = d.studentName || 'I';
   const subject = encodeURIComponent('Can you get me CollegeShepherd? 🎓');
   const body = encodeURIComponent(
     'Hey! I found an AI college counseling tool called CollegeShepherd and I really want to use it to build my college list.\n\n' +
-    'It asks 50+ questions about my academics, interests, budget and goals, then gives me a personalized top-10 college list with real costs after financial aid and fit scores.\n\n' +
-    'It\'s only $29 — way cheaper than a private college counselor!\n\n' +
+    'It asks 50+ questions about my academics, interests, budget and goals, then gives me a personalized top-10 college list with real costs after financial aid, fit scores, and even essay ideas.\n\n' +
+    'It\'s only $29 for a single report (or $79 for the full year) — way cheaper than a private college counselor!\n\n' +
     'Here\'s the link: https://collegeshepherd.com\n\n' +
     'Can you get it for me? It would really help with my college search.\n\n' +
     'Love you! 😊'
@@ -5248,11 +4582,9 @@ function buildEmailText(note) {
   let body = '';
   if (note) body += note + '\n\n';
   body += '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  body += `${d.studentName}'s College List — Built with CollegeShepherd\n`;
+  body += `${d.studentName}'s College List — Built with College Shepherd\n`;
   body += '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-  // Deliberately omits d.personalSummary -- it can name family income,
-  // first-gen status, etc., which the recipient of a forwarded email
-  // doesn't need and the student didn't necessarily choose to share.
+  body += d.personalSummary + '\n\n';
 
   const sections = [
     { tier:'match',  label:'✅ MATCH SCHOOLS (Strong probability of acceptance)' },
@@ -5280,7 +4612,7 @@ function buildEmailText(note) {
   body += 'NEXT STEPS\n';
   (d.nextSteps||[]).forEach((s,i) => { body += `${i+1}. ${s}\n`; });
   body += '\n─'.repeat(25) + '\n';
-  body += 'Generated by CollegeShepherd — collegeshepherd.com\n';
+  body += 'Generated by College Shepherd — collegeshepherd.com\n';
   return body;
 }
 
@@ -5335,10 +4667,7 @@ function copyEmail() {
 function copyListText() {
   if (!S.lastResult) return;
   const d = S.lastResult;
-  // Deliberately omits d.personalSummary -- it can name family income,
-  // first-gen status, etc., which has no business in text a student might
-  // paste into a public post or forward to someone else.
-  let text = `${d.studentName}'s College List\n${'='.repeat(40)}\n\n`;
+  let text = `${d.studentName}'s College List\n${'='.repeat(40)}\n\n${d.personalSummary}\n\n`;
   (d.colleges||[]).forEach(c => {
     text += `#${c.rank} ${c.name} [${c.tier.toUpperCase()}]\n`;
     text += `   ${c.location} | ${c.size} | ~${c.acceptanceRate} acceptance | ${c.tuition}\n`;
@@ -5364,15 +4693,23 @@ function copyListText() {
 }
 
 // ─────────────────────────────────────────────
-// RESTART / SWITCH USER
+// RESTART
 // ─────────────────────────────────────────────
 
-function resetQuestionnaireUI() {
+// Retake — keeps API key in memory, clears answers and starts questionnaire over
+function restartApp() {
+  // Reset state
+  clearSession();
+  Object.assign(S, {qi:0, answers:{}, skipped:[], visible:[], multi:[], listGenerated:false, lastResult:null, awaitingGeneration:false});
+
+  // Reset UI
   document.getElementById('chatfeed').innerHTML = '';
   document.getElementById('qrzone').innerHTML = '';
   document.getElementById('chinput').value = '';
   document.getElementById('results').innerHTML = '';
   document.getElementById('results').style.display = 'none';
+  document.getElementById('scorecard').innerHTML = '';
+  document.getElementById('scorecard').style.display = 'none';
   document.getElementById('nextsteps').innerHTML = '';
   document.getElementById('regenbanner').classList.remove('show');
   document.getElementById('skipdrawer').style.display = 'none';
@@ -5383,30 +4720,48 @@ function resetQuestionnaireUI() {
   document.getElementById('btnReview').style.display = 'none';
   document.getElementById('btnSkipped').style.display = 'none';
   updateSkipUI();
+
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(init, 280);
 }
 
-// Retake — same person, wipes THEIR OWN saved answers/result and jumps
-// straight back to Q1. Goes directly to startWelcomeFlow() (not init()) so
-// that on a shared device with other saved profiles, retaking your own quiz
-// never shows you someone else's "welcome back" banner by mistake.
-function restartApp() {
-  clearSession();     // delete this profile's saved data
-  startNewProfile();  // blank the live session
-  resetQuestionnaireUI();
-  window.scrollTo({top:0, behavior:'smooth'});
-  setTimeout(startWelcomeFlow, 280);
-}
+// Start Brand New — clears everything including saved session, API key, and goes back to paywall
+function startBrandNew() {
+  const confirmed = confirm('This will clear all your answers, your college list, and your saved session.\n\nAre you sure you want to start completely from scratch?');
+  if (!confirmed) return;
 
-// Switch User — hands the device to someone else on the same purchase
-// (e.g. a sibling) without re-paying and without touching your own saved
-// list, which stays exactly as you left it. Replaces the old "Start Brand
-// New," which sent even an already-paid customer back to the Stripe
-// paywall -- confusing and functionally broken for a real purchaser.
-function switchUser() {
-  startNewProfile();  // detach from this profile -- its data is untouched in storage
-  resetQuestionnaireUI();
+  // Clear session storage
+  clearSession();
+
+  // Clear API key so it prompts again
+  _devKey = '';
+
+  // Reset all state
+  Object.assign(S, {qi:0, answers:{}, skipped:[], visible:[], multi:[], listGenerated:false, lastResult:null, awaitingGeneration:false});
+
+  // Reset all UI
+  document.getElementById('chatfeed').innerHTML = '';
+  document.getElementById('qrzone').innerHTML = '';
+  document.getElementById('chinput').value = '';
+  document.getElementById('results').innerHTML = '';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('scorecard').innerHTML = '';
+  document.getElementById('scorecard').style.display = 'none';
+  document.getElementById('nextsteps').innerHTML = '';
+  document.getElementById('regenbanner').classList.remove('show');
+  document.getElementById('skipdrawer').style.display = 'none';
+  document.getElementById('reviewdrawer').style.display = 'none';
+  document.getElementById('chatbox').style.display = 'flex';
+  document.getElementById('progcard').style.display = 'block';
+  document.getElementById('reviewBtnProg').style.display = 'none';
+  document.getElementById('btnReview').style.display = 'none';
+  document.getElementById('btnSkipped').style.display = 'none';
+  updateSkipUI();
+
+  // Go back to paywall
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('paywall').style.display = 'flex';
   window.scrollTo({top:0, behavior:'smooth'});
-  setTimeout(init, 280); // re-run the profile dispatcher: picks up everyone saved so far
 }
 </script>
 </body>
